@@ -33,12 +33,15 @@
     box-shadow: inset 0 1px 0 #fff, 0 12px 40px rgba(31,33,36,.07);
   }
   .glass-dark {
-    background: rgba(31,33,36,.72);
+    background: linear-gradient(145deg, #2a2e32 0%, #1a1d20 100%);
     -webkit-backdrop-filter: blur(20px);
     backdrop-filter: blur(20px);
-    border: 1px solid rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.14);
     color: #fff;
   }
+  .glass-dark h3, .glass-dark .more { color: #fff; }
+  .glass-dark p { color: rgba(255,255,255,.82); }
+  .glass-dark .label { color: #9FC2AA; }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     border-radius: 999px; padding: 14px 26px; font-weight: 700; font-size: 15px;
@@ -235,6 +238,25 @@
   }
   .prod-price { font-size: 17px; font-weight: 800; white-space: nowrap; }
   .prod-meta { font-size: 12px; color: var(--soft); margin-top: 2px; }
+
+  
+  .svc-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(47,107,79,.12); color: var(--green);
+    margin-bottom: 4px;
+  }
+  .svc-icon svg { width: 26px; height: 26px; }
+  .about-photo {
+    border-radius: 24px; overflow: hidden; margin-top: 28px;
+    border: 1px solid var(--line);
+  }
+  .about-photo img { width: 100%; height: auto; display: block; object-fit: cover; max-height: 320px; }
+  .infra-photo {
+    grid-column: 1 / -1;
+    border-radius: 20px; overflow: hidden; margin-bottom: 8px;
+  }
+  .infra-photo img { width: 100%; height: 280px; object-fit: cover; display: block; }
 
   /* Cards */
   .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
@@ -532,6 +554,10 @@
       </p>
     </div>
     <div class="infra-grid">
+    <div class="infra-photo reveal">
+      <img src="img/truck.jpg" alt="Автопарк АММА — рефрижератор с брендингом AMMA FLOWERS" loading="lazy">
+    </div>
+
       <div class="infra-item reveal"><h3>Склад консолидации</h3><p>Сбор партий от разных поставщиков в единый груз. Бережная приёмка и хранение с температурным контролем.</p></div>
       <div class="infra-item reveal reveal-delay-1"><h3>Цех упаковки</h3><p>Подготовка товара по вашему стандарту: брендированные этикетки, особая упаковка для сохранения свежести.</p></div>
       <div class="infra-item reveal reveal-delay-2"><h3>Собственный автопарк</h3><p>Оперативная логистика внутри Китая. Забираем цветы напрямую с ферм и рынков без лишних звеньев.</p></div>
@@ -550,12 +576,18 @@
       <h2 style="font-size:clamp(28px,4vw,40px);margin-bottom:36px">Что мы делаем для флористов и оптовиков</h2>
     </div>
     <div class="grid-3">
-      <div class="card reveal" style="background:#fff;border:1px solid var(--line)"><h3>Поиск и закупка под ключ</h3><p>Подбираем позиции у производителей Юньнани, заключаем прямые договоры, контролируем качество на месте.</p></div>
-      <div class="card reveal reveal-delay-1" style="background:#fff;border:1px solid var(--line)"><h3>Консолидация партий</h3><p>Собираем товар от разных поставщиков на своём складе и отправляем одной машиной — экономия на логистике.</p></div>
-      <div class="card reveal reveal-delay-2" style="background:#fff;border:1px solid var(--line)"><h3>Переупаковка и маркировка</h3><p>Готовим товар к продаже в вашем магазине: этикетки, упаковка, сортировка по вашим требованиям.</p></div>
-      <div class="card reveal" style="background:#fff;border:1px solid var(--line)"><h3>Доставка крупных партий</h3><p>От одной паллеты. Рефрижераторы, температурный режим +2…+5 °C, маршруты в Россию и СНГ.</p></div>
-      <div class="card reveal reveal-delay-1" style="background:#fff;border:1px solid var(--line)"><h3>Документы и расчёты</h3><p>Организуем удобные и безопасные расчёты через собственные торговые дома. Полное сопровождение сделки.</p></div>
-      <div class="card reveal reveal-delay-2" style="background:#fff;border:1px solid var(--line)"><h3>Сложные и сборные заказы</h3><p>Редкие сорта, миксы, нестандартные объёмы — работаем гибко и быстро.</p></div>
+      <div class="card reveal" style="background:#fff;border:1px solid var(--line)">
+      <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg></div><h3>Поиск и закупка под ключ</h3><p>Подбираем позиции у производителей Юньнани, заключаем прямые договоры, контролируем качество на месте.</p></div>
+      <div class="card reveal reveal-delay-1" style="background:#fff;border:1px solid var(--line)">
+      <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="8" width="7" height="10" rx="1.5"/><rect x="14" y="5" width="7" height="13" rx="1.5"/><path d="M10 13h4"/></svg></div><h3>Консолидация партий</h3><p>Собираем товар от разных поставщиков на своём складе и отправляем одной машиной — экономия на логистике.</p></div>
+      <div class="card reveal reveal-delay-2" style="background:#fff;border:1px solid var(--line)">
+      <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8l8-4 8 4v8l-8 4-8-4V8z"/><path d="M12 12v8M4 8l8 4 8-4"/></svg></div><h3>Переупаковка и маркировка</h3><p>Готовим товар к продаже в вашем магазине: этикетки, упаковка, сортировка по вашим требованиям.</p></div>
+      <div class="card reveal" style="background:#fff;border:1px solid var(--line)">
+      <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="7" width="15" height="10" rx="1.5"/><path d="M16 10h4l3 3v4h-7V10z"/><circle cx="5.5" cy="18.5" r="1.8"/><circle cx="18.5" cy="18.5" r="1.8"/></svg></div><h3>Доставка крупных партий</h3><p>От одной паллеты. Рефрижераторы, температурный режим +2…+5 °C, маршруты в Россию и СНГ.</p></div>
+      <div class="card reveal reveal-delay-1" style="background:#fff;border:1px solid var(--line)">
+      <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div><h3>Документы и расчёты</h3><p>Организуем удобные и безопасные расчёты через собственные торговые дома. Полное сопровождение сделки.</p></div>
+      <div class="card reveal reveal-delay-2" style="background:#fff;border:1px solid var(--line)">
+      <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.5 5.5L20 10l-4.5 3.5L17 20l-5-3-5 3 1.5-6.5L4 10l5.5-1.5L12 3z"/></svg></div><h3>Сложные и сборные заказы</h3><p>Редкие сорта, миксы, нестандартные объёмы — работаем гибко и быстро.</p></div>
     </div>
   </div>
 </section>
@@ -574,18 +606,11 @@
     </div>
 
     <div class="catalog-grid">
+
       <div class="prod reveal">
         <div class="prod-visual">
           <div class="lift"><div class="floaty" style="animation-delay:0s">
-            <svg class="placeholder-svg" viewBox="0 0 200 240" aria-label="Хризантема Пинг-понг">
-              <circle cx="100" cy="70" r="38" fill="#F2C9C9"/>
-              <circle cx="72" cy="88" r="28" fill="#EDB8C2"/>
-              <circle cx="128" cy="88" r="28" fill="#EDB8C2"/>
-              <circle cx="100" cy="100" r="26" fill="#E7A9B6"/>
-              <path d="M100 108C100 140 98 170 96 210" stroke="#4F7F55" stroke-width="4" fill="none"/>
-              <ellipse cx="78" cy="150" rx="18" ry="10" fill="#5E8F5C" transform="rotate(-30 78 150)"/>
-              <ellipse cx="122" cy="155" rx="18" ry="10" fill="#4F7F55" transform="rotate(25 122 155)"/>
-            </svg>
+            <img src="img/chrysanthemum.jpg" alt="Хризантема «Пинг-понг»" loading="lazy">
           </div></div>
           <div class="prod-floor floor" style="animation-delay:0s"></div>
         </div>
@@ -600,17 +625,7 @@
       <div class="prod reveal reveal-delay-1">
         <div class="prod-visual">
           <div class="lift"><div class="floaty" style="animation-delay:-1.7s">
-            <svg class="placeholder-svg" viewBox="0 0 200 240" aria-label="Гипсофила">
-              <g fill="#F5F0E8">
-                <circle cx="70" cy="50" r="6"/><circle cx="90" cy="42" r="5"/><circle cx="110" cy="48" r="7"/>
-                <circle cx="130" cy="40" r="5"/><circle cx="85" cy="70" r="6"/><circle cx="105" cy="65" r="5"/>
-                <circle cx="125" cy="72" r="6"/><circle cx="75" cy="90" r="5"/><circle cx="95" cy="95" r="6"/>
-                <circle cx="115" cy="88" r="5"/><circle cx="135" cy="95" r="6"/><circle cx="100" cy="110" r="5"/>
-              </g>
-              <path d="M100 115C98 150 96 180 94 215" stroke="#6E8F7C" stroke-width="3" fill="none"/>
-              <path d="M100 130C70 120 55 100 48 80" stroke="#6E8F7C" stroke-width="2" fill="none"/>
-              <path d="M100 140C130 125 145 105 152 85" stroke="#6E8F7C" stroke-width="2" fill="none"/>
-            </svg>
+            <img src="img/gypsophila.jpg" alt="Гипсофила" loading="lazy">
           </div></div>
           <div class="prod-floor floor" style="animation-delay:-1.7s"></div>
         </div>
@@ -625,14 +640,7 @@
       <div class="prod reveal reveal-delay-2">
         <div class="prod-visual">
           <div class="lift"><div class="floaty" style="animation-delay:-3.4s">
-            <svg class="placeholder-svg" viewBox="0 0 200 240" aria-label="Маттиола">
-              <ellipse cx="100" cy="55" rx="14" ry="22" fill="#E8D5E8"/>
-              <ellipse cx="85" cy="70" rx="12" ry="20" fill="#D4B8D4"/>
-              <ellipse cx="115" cy="70" rx="12" ry="20" fill="#D4B8D4"/>
-              <ellipse cx="100" cy="85" rx="13" ry="18" fill="#C9A8C9"/>
-              <path d="M100 95C100 130 98 165 96 210" stroke="#4F7F55" stroke-width="3.5" fill="none"/>
-              <ellipse cx="80" cy="140" rx="16" ry="8" fill="#5E8F5C" transform="rotate(-20 80 140)"/>
-            </svg>
+            <img src="img/matthiola.jpg" alt="Маттиола" loading="lazy">
           </div></div>
           <div class="prod-floor floor" style="animation-delay:-3.4s"></div>
         </div>
@@ -647,16 +655,7 @@
       <div class="prod reveal reveal-delay-3">
         <div class="prod-visual">
           <div class="lift"><div class="floaty" style="animation-delay:-5.1s">
-            <svg class="placeholder-svg" viewBox="0 0 200 240" aria-label="Гвоздика">
-              <circle cx="78" cy="55" r="18" fill="#C8324A"/>
-              <circle cx="122" cy="52" r="16" fill="#A82A3F"/>
-              <circle cx="100" cy="72" r="17" fill="#C8324A"/>
-              <circle cx="70" cy="78" r="14" fill="#E85A6B"/>
-              <circle cx="130" cy="75" r="14" fill="#E85A6B"/>
-              <path d="M100 90C98 130 96 170 95 215" stroke="#4F7F55" stroke-width="3.5" fill="none"/>
-              <ellipse cx="78" cy="145" rx="15" ry="8" fill="#5E8F5C" transform="rotate(-25 78 145)"/>
-              <ellipse cx="120" cy="150" rx="15" ry="8" fill="#4F7F55" transform="rotate(20 120 150)"/>
-            </svg>
+            <img src="img/carnation.jpg" alt="Гвоздика многоголовая" loading="lazy">
           </div></div>
           <div class="prod-floor floor" style="animation-delay:-5.1s"></div>
         </div>
@@ -671,14 +670,7 @@
       <div class="prod reveal">
         <div class="prod-visual">
           <div class="lift"><div class="floaty" style="animation-delay:-0.8s">
-            <svg class="placeholder-svg" viewBox="0 0 200 240" aria-label="Гортензия">
-              <circle cx="100" cy="55" r="32" fill="#A8C5E2"/>
-              <circle cx="78" cy="70" r="22" fill="#8FB3D9"/>
-              <circle cx="122" cy="70" r="22" fill="#8FB3D9"/>
-              <circle cx="100" cy="82" r="20" fill="#7BA3D0"/>
-              <path d="M100 95C100 135 98 175 96 215" stroke="#4F7F55" stroke-width="4" fill="none"/>
-              <ellipse cx="75" cy="150" rx="18" ry="9" fill="#5E8F5C" transform="rotate(-28 75 150)"/>
-            </svg>
+            <img src="img/hydrangea.jpg" alt="Гортензия" loading="lazy">
           </div></div>
           <div class="prod-floor floor" style="animation-delay:-0.8s"></div>
         </div>
@@ -693,14 +685,7 @@
       <div class="prod reveal reveal-delay-1">
         <div class="prod-visual">
           <div class="lift"><div class="floaty" style="animation-delay:-2.5s">
-            <svg class="placeholder-svg" viewBox="0 0 200 240" aria-label="Дельфиниум">
-              <ellipse cx="100" cy="40" rx="10" ry="16" fill="#6B8EC9"/>
-              <ellipse cx="100" cy="58" rx="12" ry="14" fill="#5A7DB8"/>
-              <ellipse cx="100" cy="76" rx="11" ry="13" fill="#6B8EC9"/>
-              <ellipse cx="100" cy="92" rx="10" ry="12" fill="#7A9AD0"/>
-              <path d="M100 100C100 140 98 175 96 215" stroke="#4F7F55" stroke-width="3.5" fill="none"/>
-              <ellipse cx="82" cy="140" rx="14" ry="7" fill="#5E8F5C" transform="rotate(-30 82 140)"/>
-            </svg>
+            <img src="img/delphinium.jpg" alt="Дельфиниум" loading="lazy">
           </div></div>
           <div class="prod-floor floor" style="animation-delay:-2.5s"></div>
         </div>
@@ -715,15 +700,7 @@
       <div class="prod reveal reveal-delay-2">
         <div class="prod-visual">
           <div class="lift"><div class="floaty" style="animation-delay:-4.2s">
-            <svg class="placeholder-svg" viewBox="0 0 200 240" aria-label="Статица">
-              <g fill="#C9A0D4">
-                <circle cx="85" cy="45" r="5"/><circle cx="100" cy="38" r="6"/><circle cx="115" cy="45" r="5"/>
-                <circle cx="78" cy="60" r="5"/><circle cx="95" cy="55" r="6"/><circle cx="112" cy="58" r="5"/>
-                <circle cx="88" cy="72" r="5"/><circle cx="105" cy="70" r="6"/><circle cx="120" cy="75" r="5"/>
-              </g>
-              <path d="M100 80C98 120 96 160 94 210" stroke="#6E8F7C" stroke-width="3" fill="none"/>
-              <path d="M100 100C75 90 60 70 52 55" stroke="#6E8F7C" stroke-width="2" fill="none"/>
-            </svg>
+            <img src="img/statices.jpg" alt="Статица / Лимониум" loading="lazy">
           </div></div>
           <div class="prod-floor floor" style="animation-delay:-4.2s"></div>
         </div>
@@ -738,14 +715,7 @@
       <div class="prod reveal reveal-delay-3">
         <div class="prod-visual">
           <div class="lift"><div class="floaty" style="animation-delay:-5.8s">
-            <svg class="placeholder-svg" viewBox="0 0 200 240" aria-label="Эвкалипт">
-              <ellipse cx="85" cy="50" rx="22" ry="14" fill="#A8C4B0"/>
-              <ellipse cx="115" cy="65" rx="20" ry="13" fill="#8FB3A0"/>
-              <ellipse cx="80" cy="85" rx="18" ry="12" fill="#A8C4B0"/>
-              <ellipse cx="118" cy="100" rx="19" ry="12" fill="#7A9E88"/>
-              <ellipse cx="90" cy="120" rx="17" ry="11" fill="#8FB3A0"/>
-              <path d="M100 40C98 90 96 150 95 215" stroke="#5E8F5C" stroke-width="3" fill="none"/>
-            </svg>
+            <img src="img/eucalyptus.jpg" alt="Эвкалипт" loading="lazy">
           </div></div>
           <div class="prod-floor floor" style="animation-delay:-5.8s"></div>
         </div>
@@ -756,6 +726,22 @@
         </div>
         <div class="prod-price-row glass"><span class="prod-price">от 9 ¥</span></div>
       </div>
+
+      <div class="prod reveal">
+        <div class="prod-visual">
+          <div class="lift"><div class="floaty" style="animation-delay:-1.2s">
+            <img src="img/peony.jpg" alt="Пион" loading="lazy">
+          </div></div>
+          <div class="prod-floor floor" style="animation-delay:-1.2s"></div>
+        </div>
+        <div>
+          <div class="prod-name">Пион</div>
+          <div class="prod-note">Розовый · белый · коралловый</div>
+          <div class="prod-meta">Под заказ · сезонный</div>
+        </div>
+        <div class="prod-price-row glass"><span class="prod-price">по запросу</span></div>
+      </div>
+
     </div>
 
     <p class="price-note reveal" style="margin-top:40px;text-align:center">
