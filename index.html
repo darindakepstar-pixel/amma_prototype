@@ -486,6 +486,72 @@
   }
   .tg-banner p { color: var(--muted); max-width: 42ch; margin-top: 6px; }
 
+  
+  /* Plant carousel with watermark */
+  .plant-carousel-section {
+    position: relative;
+    padding: 48px 0 56px;
+    overflow: hidden;
+  }
+  .plant-watermark {
+    position: absolute;
+    left: 50%; top: 42%;
+    transform: translate(-50%, -50%);
+    font-size: clamp(64px, 14vw, 160px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: rgba(31,33,36,.05);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+    line-height: 1;
+  }
+  .plant-carousel-wrap {
+    position: relative; z-index: 1;
+  }
+  .plant-carousel {
+    display: flex;
+    gap: 28px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding: 20px 8% 36px;
+    scrollbar-width: none;
+  }
+  .plant-carousel::-webkit-scrollbar { display: none; }
+  .plant-slide {
+    flex: 0 0 min(220px, 42vw);
+    scroll-snap-align: center;
+    text-align: center;
+  }
+  .plant-slide img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: contain;
+    margin-bottom: 14px;
+    filter: drop-shadow(0 18px 28px rgba(31,33,36,.12));
+    transition: transform .35s ease;
+  }
+  .plant-slide:hover img { transform: translateY(-6px); }
+  .plant-slide .name {
+    font-weight: 700; font-size: 14px;
+    letter-spacing: 0.04em; text-transform: uppercase;
+    color: var(--ink);
+  }
+  .plant-slide .note { font-size: 13px; color: var(--soft); margin-top: 4px; }
+  .carousel-controls {
+    display: flex; justify-content: center; gap: 10px; margin-top: 4px;
+  }
+  .carousel-btn {
+    width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: #fff;
+    cursor: pointer; font-size: 18px; color: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    transition: background .2s, border-color .2s;
+  }
+  .carousel-btn:hover { background: var(--bg); border-color: var(--green); }
+
   /* Cards */
   .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
   .card {
@@ -1000,40 +1066,60 @@
     </div>
 
     
-    <div class="plant-grid reveal">
-      <div class="plant-card">
-        <img src="plant-aglaonema.jpg" alt="Аглаонема" loading="lazy">
-        <div class="name">Аглаонема</div>
-        <div class="note">Aglaonema · от 626 ₽</div>
-      </div>
-      <div class="plant-card">
-        <img src="plant-ficus.jpg" alt="Фикус" loading="lazy">
-        <div class="name">Фикус пестролистный</div>
-        <div class="note">Ficus · под заказ</div>
-      </div>
-      <div class="plant-card">
-        <img src="plant-ficus-braid.jpg" alt="Фикус косичка" loading="lazy">
-        <div class="name">Фикус «косичка»</div>
-        <div class="note">Ficus braided · под заказ</div>
-      </div>
-      <div class="plant-card">
-        <img src="plant-chlorophytum.jpg" alt="Хлорофитум" loading="lazy">
-        <div class="name">Хлорофитум</div>
-        <div class="note">Chlorophytum · под заказ</div>
-      </div>
-      <div class="plant-card">
-        <img src="plant-fern.jpg" alt="Папоротник" loading="lazy">
-        <div class="name">Папоротник</div>
-        <div class="note">Fern · под заказ</div>
-      </div>
-      <div class="plant-card">
-        <img src="plant-cactus.jpg" alt="Кактус" loading="lazy">
-        <div class="name">Кактусы и суккуленты</div>
-        <div class="note">от 126 ₽</div>
+    
+    <div class="plant-carousel-section reveal">
+      <div class="plant-watermark" aria-hidden="true">AMMA FLOWERS</div>
+      <div class="plant-carousel-wrap">
+        <div class="plant-carousel" id="plant-carousel">
+          <div class="plant-slide">
+            <img src="plant-orchid-pink.png" alt="Фаленопсис" loading="lazy">
+            <div class="name">Орхидея фаленопсис</div>
+            <div class="note">Phalaenopsis · под заказ</div>
+          </div>
+          <div class="plant-slide">
+            <img src="plant-orchid-white.png" alt="Фаленопсис белый" loading="lazy">
+            <div class="name">Фаленопсис белый</div>
+            <div class="note">Phalaenopsis · под заказ</div>
+          </div>
+          <div class="plant-slide">
+            <img src="plant-aglaonema.jpg" alt="Аглаонема" loading="lazy">
+            <div class="name">Аглаонема</div>
+            <div class="note">от 626 ₽</div>
+          </div>
+          <div class="plant-slide">
+            <img src="plant-ficus.jpg" alt="Фикус" loading="lazy">
+            <div class="name">Фикус пестролистный</div>
+            <div class="note">Ficus · под заказ</div>
+          </div>
+          <div class="plant-slide">
+            <img src="plant-ficus-braid.jpg" alt="Фикус косичка" loading="lazy">
+            <div class="name">Фикус «косичка»</div>
+            <div class="note">под заказ</div>
+          </div>
+          <div class="plant-slide">
+            <img src="plant-chlorophytum.jpg" alt="Хлорофитум" loading="lazy">
+            <div class="name">Хлорофитум</div>
+            <div class="note">под заказ</div>
+          </div>
+          <div class="plant-slide">
+            <img src="plant-fern.jpg" alt="Папоротник" loading="lazy">
+            <div class="name">Папоротник</div>
+            <div class="note">под заказ</div>
+          </div>
+          <div class="plant-slide">
+            <img src="plant-cactus.jpg" alt="Кактус" loading="lazy">
+            <div class="name">Кактусы · суккуленты</div>
+            <div class="note">от 126 ₽</div>
+          </div>
+        </div>
+        <div class="carousel-controls">
+          <button type="button" class="carousel-btn" id="plant-prev" aria-label="Назад">‹</button>
+          <button type="button" class="carousel-btn" id="plant-next" aria-label="Вперёд">›</button>
+        </div>
       </div>
     </div>
 
-    <div class="grid-3" style="margin-bottom:28px">
+<div class="grid-3" style="margin-bottom:28px">
       <div class="card reveal" style="background:#fff;border:1px solid var(--line)">
         <div class="label">Аглаонема</div>
         <h3>Aglaonema</h3>
@@ -1865,6 +1951,26 @@
   document.getElementById('nm-close').addEventListener('click', closeNews);
   modal.addEventListener('click', function (e) { if (e.target === modal) closeNews(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeNews(); });
+})();
+</script>
+
+
+<script>
+(function () {
+  var track = document.getElementById('plant-carousel');
+  if (!track) return;
+  var prev = document.getElementById('plant-prev');
+  var next = document.getElementById('plant-next');
+  function step() {
+    var slide = track.querySelector('.plant-slide');
+    return slide ? slide.offsetWidth + 28 : 240;
+  }
+  if (prev) prev.addEventListener('click', function () {
+    track.scrollBy({ left: -step(), behavior: 'smooth' });
+  });
+  if (next) next.addEventListener('click', function () {
+    track.scrollBy({ left: step(), behavior: 'smooth' });
+  });
 })();
 </script>
 
