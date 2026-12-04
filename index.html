@@ -563,6 +563,46 @@
     mix-blend-mode: multiply;
     filter: none;
   }
+  
+  #contact.contact-orchid {
+    position: relative;
+    overflow: hidden;
+    background: #1a1f1c;
+  }
+  #contact.contact-orchid::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: url("contact-orchid.jpg") center 40% / cover no-repeat;
+    z-index: 0;
+  }
+  #contact.contact-orchid::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(15,18,16,.82) 0%, rgba(15,18,16,.55) 55%, rgba(15,18,16,.35) 100%);
+    z-index: 1;
+  }
+  #contact.contact-orchid > .wrap {
+    position: relative; z-index: 2;
+  }
+  #contact.contact-orchid .cta-box {
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.2);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    color: #fff;
+  }
+  #contact.contact-orchid .label { color: #b8dcc4; }
+  #contact.contact-orchid h2 { color: #fff; }
+  #contact.contact-orchid p { color: rgba(255,255,255,.85) !important; }
+  #contact.contact-orchid .btn-outline {
+    border-color: rgba(255,255,255,.45);
+    color: #fff;
+    background: transparent;
+  }
+  #contact.contact-orchid .btn-outline:hover {
+    background: rgba(255,255,255,.12);
+  }
+
   /* Cards */
   .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
   .card {
@@ -1052,7 +1092,7 @@
         <div class="prod-price-row glass"><span class="prod-price">по запросу</span></div>
       </div>
 
-   
+    
 </section>
 
 
@@ -1076,16 +1116,6 @@
       <div class="plant-watermark" aria-hidden="true">AMMA FLOWERS</div>
       <div class="plant-carousel-wrap">
         <div class="plant-carousel" id="plant-carousel">
-          <div class="plant-slide">
-            <img src="plant-orchid-pink.png" alt="Фаленопсис" loading="lazy">
-            <div class="name">Орхидея фаленопсис</div>
-            <div class="note">Phalaenopsis · под заказ</div>
-          </div>
-          <div class="plant-slide">
-            <img src="plant-orchid-white.jpg" class="blend-white" alt="Фаленопсис белый" loading="lazy">
-            <div class="name">Фаленопсис белый</div>
-            <div class="note">Phalaenopsis · под заказ</div>
-          </div>
           <div class="plant-slide">
             <img src="plant-aglaonema.png" alt="Аглаонема" loading="lazy">
             <div class="name">Аглаонема</div>
@@ -1434,7 +1464,7 @@
 </section>
 
 <!-- CTA / CONTACT -->
-<section class="section" id="contact">
+<section class="section contact-orchid" id="contact">
   <div class="wrap">
     <div class="cta-box glass reveal">
       <div>
