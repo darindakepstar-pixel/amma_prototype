@@ -633,6 +633,71 @@
     #contact.contact-orchid { padding-top: 80px; }
   }
 
+  
+  #contact.contact-orchid {
+    position: relative;
+    overflow: visible;
+    background: transparent;
+    padding-top: 140px;
+    margin-top: 40px;
+  }
+  #contact.contact-orchid .contact-bg {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    top: 110px;
+    border-radius: 28px 28px 0 0;
+    overflow: hidden;
+    z-index: 0;
+  }
+  #contact.contact-orchid .contact-bg-img {
+    position: absolute; inset: 0;
+    background: url("contact-orchid.jpg") center 30% / cover no-repeat;
+    filter: brightness(0.45);
+  }
+  #contact.contact-orchid .contact-bg-dim {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(15,18,16,.55) 0%, rgba(15,18,16,.78) 40%, rgba(15,18,16,.9) 100%);
+  }
+  #contact.contact-orchid .contact-orchid-pop {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    width: min(520px, 70vw);
+    height: auto;
+    z-index: 3;
+    pointer-events: none;
+    filter: drop-shadow(0 16px 32px rgba(0,0,0,.18));
+  }
+  #contact.contact-orchid > .wrap {
+    position: relative; z-index: 4;
+  }
+  #contact.contact-orchid .cta-box {
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.2);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    color: #fff;
+  }
+  #contact.contact-orchid .label { color: #b8dcc4; }
+  #contact.contact-orchid h2 { color: #fff; }
+  #contact.contact-orchid p { color: rgba(255,255,255,.88) !important; }
+  #contact.contact-orchid .btn-outline {
+    border-color: rgba(255,255,255,.45);
+    color: #fff;
+    background: transparent;
+  }
+  #contact.contact-orchid .btn-outline:hover {
+    background: rgba(255,255,255,.12);
+  }
+  @media (max-width: 800px) {
+    #contact.contact-orchid { padding-top: 100px; }
+    #contact.contact-orchid .contact-orchid-pop {
+      width: min(360px, 85vw);
+    }
+    #contact.contact-orchid .contact-bg { top: 80px; }
+  }
+
   /* Cards */
   .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
   .card {
@@ -1505,7 +1570,7 @@
     <div class="contact-bg-img"></div>
     <div class="contact-bg-dim"></div>
   </div>
-  <img class="contact-orchid-pop" src="contact-orchid-cut.png" alt="" aria-hidden="true">
+  <img class="contact-orchid-pop" src="contact-orchid-bloom.png" alt="" aria-hidden="true">
   <div class="wrap">
     <div class="cta-box glass reveal">
       <div>
