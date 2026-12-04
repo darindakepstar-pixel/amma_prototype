@@ -406,6 +406,86 @@
     overflow: hidden;
   }
 
+  
+  /* Supply process steps */
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 14px;
+  }
+  .process-step {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 22px 16px;
+    min-height: 150px;
+  }
+  .process-num {
+    font-size: 13px; font-weight: 800; color: var(--green);
+    letter-spacing: .06em; margin-bottom: 10px;
+  }
+  .process-step h3 { font-size: 16px; margin-bottom: 8px; }
+  .process-step p { font-size: 13px; color: var(--muted); line-height: 1.45; }
+  @media (max-width: 900px) {
+    .process-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .process-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* Potted visual cards */
+  .plant-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 28px 18px;
+    margin-bottom: 36px;
+  }
+  .plant-card { text-align: center; }
+  .plant-card img {
+    width: 100%; aspect-ratio: 1; object-fit: contain;
+    margin-bottom: 12px;
+  }
+  .plant-card .name { font-weight: 700; font-size: 15px; }
+  .plant-card .note { font-size: 13px; color: var(--soft); }
+
+  /* News expandable / modal */
+  .news-card { cursor: pointer; transition: transform .25s, box-shadow .25s; }
+  .news-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(31,33,36,.08); }
+  .news-modal {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(15,18,16,.55);
+    backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center;
+    padding: 24px;
+  }
+  .news-modal.is-open { display: flex; }
+  .news-modal-card {
+    background: #fff; border-radius: 24px;
+    max-width: 720px; width: 100%; max-height: 90vh;
+    overflow: auto; padding: 0;
+    box-shadow: 0 24px 80px rgba(0,0,0,.2);
+  }
+  .news-modal-card img.cover {
+    width: 100%; height: 240px; object-fit: cover;
+    border-radius: 24px 24px 0 0;
+  }
+  .news-modal-body { padding: 28px 32px 32px; }
+  .news-modal-body h2 { font-size: 24px; margin: 8px 0 14px; }
+  .news-modal-body .news-date { margin-bottom: 4px; }
+  .news-modal-body p { color: var(--muted); margin-bottom: 12px; font-size: 15px; line-height: 1.6; }
+  .news-modal-close {
+    float: right; border: none; background: #f0efec;
+    width: 36px; height: 36px; border-radius: 50%;
+    cursor: pointer; font-size: 18px; line-height: 1;
+  }
+  .tg-banner {
+    margin-top: 36px;
+    border-radius: 24px; padding: 28px 32px;
+    display: flex; flex-wrap: wrap; gap: 16px 24px;
+    align-items: center; justify-content: space-between;
+  }
+  .tg-banner p { color: var(--muted); max-width: 42ch; margin-top: 6px; }
+
   /* Cards */
   .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
   .card {
@@ -731,47 +811,49 @@
 </section>
 
 <!-- SERVICES -->
+
 <section class="section" id="services">
   <div class="wrap">
-    <div class="reveal" style="text-align:center;max-width:640px;margin:0 auto 48px">
-      <div class="label" style="margin-bottom:12px">Услуги</div>
-      <h2 style="font-size:clamp(28px,4vw,40px);margin-bottom:12px" data-i18n="svc_title">Как мы работаем</h2>
-      <p style="color:var(--muted);font-size:16px"><span data-i18n="svc_lead">Полный цикл — от поиска на ферме до вашей полки. Шесть шагов без лишних посредников.</span></p>
+    <div class="reveal" style="max-width:640px;margin-bottom:36px">
+      <div class="label" style="margin-bottom:12px">Поставка</div>
+      <h2 style="font-size:clamp(28px,4vw,40px);margin-bottom:12px" data-i18n="process_title">Как проходит поставка</h2>
+      <p style="color:var(--muted);font-size:16px" data-i18n="process_lead">От заявки до вашего склада — шесть понятных шагов. Документы и таможня на нас.</p>
     </div>
-    <div class="svc-scheme reveal">
-      <div class="svc-step">
-        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg></div>
-        <h3 data-i18n="svc_1_t">Поиск и закупка</h3>
-        <p data-i18n="svc_1_d">Прямые договоры с производителями Юньнани</p>
+    <div class="process-grid reveal">
+      <div class="process-step">
+        <div class="process-num">01</div>
+        <h3 data-i18n="pr_1_t">Заявка</h3>
+        <p data-i18n="pr_1_d">Сорта, объёмы и дата — менеджер присылает расчёт</p>
       </div>
-      <div class="svc-step">
-        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="8" width="7" height="10" rx="1.5"/><rect x="14" y="5" width="7" height="13" rx="1.5"/><path d="M10 13h4"/></svg></div>
-        <h3 data-i18n="svc_2_t">Консолидация</h3>
-        <p data-i18n="svc_2_d">Сбор партий на своём складе в одну отправку</p>
+      <div class="process-step">
+        <div class="process-num">02</div>
+        <h3 data-i18n="pr_2_t">Закупка</h3>
+        <p data-i18n="pr_2_d">Выбираем цветы на фермах и рынке Доунань</p>
       </div>
-      <div class="svc-step">
-        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8l8-4 8 4v8l-8 4-8-4V8z"/><path d="M12 12v8M4 8l8 4 8-4"/></svg></div>
-        <h3 data-i18n="svc_3_t">Упаковка</h3>
-        <p data-i18n="svc_3_d">Маркировка и подготовка под ваш магазин</p>
+      <div class="process-step">
+        <div class="process-num">03</div>
+        <h3 data-i18n="pr_3_t">Контроль качества</h3>
+        <p data-i18n="pr_3_d">Проверяем и упаковываем на своём складе</p>
       </div>
-      <div class="svc-step">
-        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="7" width="15" height="10" rx="1.5"/><path d="M16 10h4l3 3v4h-7V10z"/><circle cx="5.5" cy="18.5" r="1.8"/><circle cx="18.5" cy="18.5" r="1.8"/></svg></div>
-        <h3 data-i18n="svc_4_t">Доставка</h3>
-        <p data-i18n="svc_4_d">Рефрижераторы +2…+5 °C в РФ и СНГ</p>
+      <div class="process-step">
+        <div class="process-num">04</div>
+        <h3 data-i18n="pr_4_t">Отгрузка</h3>
+        <p data-i18n="pr_4_d">Каждая коробка с QR-кодом, рефрижератор +2…+5 °C</p>
       </div>
-      <div class="svc-step">
-        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div>
-        <h3 data-i18n="svc_5_t">Документы</h3>
-        <p data-i18n="svc_5_d">Расчёты через торговые дома</p>
+      <div class="process-step">
+        <div class="process-num">05</div>
+        <h3 data-i18n="pr_5_t">Таможня</h3>
+        <p data-i18n="pr_5_d">Документы и фитосанитарию оформляем сами</p>
       </div>
-      <div class="svc-step">
-        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.5 5.5L20 10l-4.5 3.5L17 20l-5-3-5 3 1.5-6.5L4 10l5.5-1.5L12 3z"/></svg></div>
-        <h3 data-i18n="svc_6_t">Сложные заказы</h3>
-        <p data-i18n="svc_6_d">Редкие сорта, миксы, сборные позиции</p>
+      <div class="process-step">
+        <div class="process-num">06</div>
+        <h3 data-i18n="pr_6_t">Доставка</h3>
+        <p data-i18n="pr_6_d">До вашего склада в России или СНГ</p>
       </div>
     </div>
   </div>
 </section>
+
 
 
 <!-- CATALOG — floating products -->
@@ -915,6 +997,40 @@
         </p>
       </div>
       <a href="#contact" class="btn btn-green">Запросить полный прайс</a>
+    </div>
+
+    
+    <div class="plant-grid reveal">
+      <div class="plant-card">
+        <img src="plant-aglaonema.jpg" alt="Аглаонема" loading="lazy">
+        <div class="name">Аглаонема</div>
+        <div class="note">Aglaonema · от 626 ₽</div>
+      </div>
+      <div class="plant-card">
+        <img src="plant-ficus.jpg" alt="Фикус" loading="lazy">
+        <div class="name">Фикус пестролистный</div>
+        <div class="note">Ficus · под заказ</div>
+      </div>
+      <div class="plant-card">
+        <img src="plant-ficus-braid.jpg" alt="Фикус косичка" loading="lazy">
+        <div class="name">Фикус «косичка»</div>
+        <div class="note">Ficus braided · под заказ</div>
+      </div>
+      <div class="plant-card">
+        <img src="plant-chlorophytum.jpg" alt="Хлорофитум" loading="lazy">
+        <div class="name">Хлорофитум</div>
+        <div class="note">Chlorophytum · под заказ</div>
+      </div>
+      <div class="plant-card">
+        <img src="plant-fern.jpg" alt="Папоротник" loading="lazy">
+        <div class="name">Папоротник</div>
+        <div class="note">Fern · под заказ</div>
+      </div>
+      <div class="plant-card">
+        <img src="plant-cactus.jpg" alt="Кактус" loading="lazy">
+        <div class="name">Кактусы и суккуленты</div>
+        <div class="note">от 126 ₽</div>
+      </div>
     </div>
 
     <div class="grid-3" style="margin-bottom:28px">
@@ -1137,6 +1253,7 @@
 </section>
 
 <!-- NEWS -->
+
 <section class="section" id="news" style="background:#fff">
   <div class="wrap">
     <div class="reveal">
@@ -1144,33 +1261,52 @@
       <h2 style="font-size:clamp(28px,4vw,40px);margin-bottom:28px" data-i18n="news_title">Что происходит в АММА</h2>
     </div>
     <div class="news-grid">
-      <article class="news-card reveal">
-        <img src="truck.jpg" alt="Автопарк АММА" loading="lazy">
-        <div class="news-date">24.11.2026</div>
-        <h3 data-i18n="news_1_t">Обновлён оптовый прайс на срезку</h3>
-        <p data-i18n="news_1_d">Актуальные цены на хризантему, маттиолу, гвоздику, гортензию и зелень. Полный файл — по запросу.</p>
+      <article class="news-card reveal" data-news="1">
+        <img src="news-peonies.jpg" alt="Пионы в Куньмине" loading="lazy">
+        <div class="news-date">Сезон 2026</div>
+        <h3>Сезон пионов в Куньмине: бронируем поставки заранее</h3>
+        <p>Травянистые пионы — один из самых ожидаемых сезонов. Юньнань даёт их раньше всех в Китае.</p>
       </article>
-      <article class="news-card reveal reveal-delay-1">
-        <img src="chrysanthemum.png" alt="Срезка" loading="lazy" style="object-fit:contain;background:#f3f2ef">
-        <div class="news-date">Ноябрь 2026</div>
-        <h3 data-i18n="news_2_t">Расширили зону упаковки в Куньмине</h3>
-        <p data-i18n="news_2_d">Быстрее готовим брендированную упаковку и нестандартные требования клиентов.</p>
+      <article class="news-card reveal reveal-delay-1" data-news="2">
+        <img src="news-holiday.jpg" alt="Праздничные поставки" loading="lazy">
+        <div class="news-date">Зима–весна</div>
+        <h3>Праздничный сезон: Новый год, 14 февраля и 8 марта</h3>
+        <p>В праздники выигрывает не тот, кто быстрее купил, а тот, кто забронировал раньше.</p>
       </article>
-      <article class="news-card reveal reveal-delay-2">
-        <img src="hydrangea.png" alt="Гортензия" loading="lazy" style="object-fit:contain;background:#f3f2ef">
-        <div class="news-date">Осень 2026</div>
-        <h3 data-i18n="news_3_t">Работаем через терминал ТЛТ М9</h3>
-        <p data-i18n="news_3_d">Современный таможенно-логистический терминал с фитосанитарным контролем.</p>
+      <article class="news-card reveal reveal-delay-2" data-news="3">
+        <img src="news-truck.jpg" alt="Регулярные поставки АММА" loading="lazy">
+        <div class="news-date">График</div>
+        <h3>Регулярные поставки раз в неделю</h3>
+        <p>Стабильный график для опта: планируйте закупку на месяц вперёд без авралов.</p>
       </article>
     </div>
-    <!-- 
-      КАК ОБНОВЛЯТЬ НОВОСТИ:
-      1) Простой способ: отредактировать три блока .news-card выше (дата, заголовок, текст, src картинки).
-      2) Удобнее позже: вынести новости в файл news.json и подгружать скриптом — могу добавить по запросу.
-      3) Картинки кладите в корень репозитория рядом с index.html.
-    -->
+
+    <div class="tg-banner glass reveal">
+      <div>
+        <strong style="font-size:18px">Больше интересного о жизни компании</strong>
+        <p>Новости с ферм, аукциона Доунань, логистики и закупок — в нашем Telegram-канале.</p>
+      </div>
+      <a href="https://t.me/Amma_Flowers" target="_blank" rel="noopener" class="btn btn-dark">Подписаться</a>
+    </div>
   </div>
 </section>
+
+<!-- News modals -->
+<div class="news-modal" id="news-modal" role="dialog" aria-modal="true" hidden>
+  <div class="news-modal-card">
+    <img class="cover" id="nm-img" src="" alt="">
+    <div class="news-modal-body">
+      <button type="button" class="news-modal-close" id="nm-close" aria-label="Закрыть">×</button>
+      <div class="news-date" id="nm-date"></div>
+      <h2 id="nm-title"></h2>
+      <div id="nm-body"></div>
+      <p style="margin-top:20px">
+        <a href="https://t.me/Amma_Flowers_bot" target="_blank" rel="noopener" class="btn btn-green">Написать менеджеру</a>
+      </p>
+    </div>
+  </div>
+</div>
+
 
 <!-- PARTNERS -->
 <section class="section" id="partners" style="background:#fff">
@@ -1255,8 +1391,7 @@
     </div>
     <div class="footer-bottom">
       <span>© АММА · Kunming Amma Flowers Co., Ltd.</span>
-      <a href="#">Оферта</a>
-      <a href="#">Политика персональных данных</a>
+      
     </div>
   </div>
 
@@ -1424,6 +1559,16 @@
 (function () {
   var T = {
     ru: {
+
+      process_title: "Как проходит поставка",
+      process_lead: "От заявки до вашего склада — шесть понятных шагов. Документы и таможня на нас.",
+      pr_1_t: "Заявка", pr_1_d: "Сорта, объёмы и дата — менеджер присылает расчёт",
+      pr_2_t: "Закупка", pr_2_d: "Выбираем цветы на фермах и рынке Доунань",
+      pr_3_t: "Контроль качества", pr_3_d: "Проверяем и упаковываем на своём складе",
+      pr_4_t: "Отгрузка", pr_4_d: "Каждая коробка с QR-кодом, рефрижератор +2…+5 °C",
+      pr_5_t: "Таможня", pr_5_d: "Документы и фитосанитарию оформляем сами",
+      pr_6_t: "Доставка", pr_6_d: "До вашего склада в России или СНГ",
+
       nav_about: "О компании", nav_infra: "Инфраструктура", nav_services: "Услуги",
       nav_catalog: "Каталог", nav_price: "Прайс", nav_news: "Новости",
       nav_partners: "Партнёры", nav_contact: "Контакты",
@@ -1490,6 +1635,16 @@
       footer_offer: "Оферта", footer_privacy: "Политика персональных данных"
     },
     en: {
+
+      process_title: "How supply works",
+      process_lead: "From request to your warehouse — six clear steps. Documents and customs are on us.",
+      pr_1_t: "Request", pr_1_d: "Varieties, volumes and date — manager sends a quote",
+      pr_2_t: "Sourcing", pr_2_d: "We select flowers at farms and Dounan market",
+      pr_3_t: "Quality control", pr_3_d: "Checked and packed in our warehouse",
+      pr_4_t: "Dispatch", pr_4_d: "Each box with QR code, reefer +2…+5 °C",
+      pr_5_t: "Customs", pr_5_d: "We handle documents and phytosanitary",
+      pr_6_t: "Delivery", pr_6_d: "To your warehouse in Russia or the CIS",
+
       nav_about: "About", nav_infra: "Infrastructure", nav_services: "Services",
       nav_catalog: "Catalog", nav_price: "Price list", nav_news: "News",
       nav_partners: "Partners", nav_contact: "Contact",
@@ -1556,6 +1711,16 @@
       footer_offer: "Terms", footer_privacy: "Privacy policy"
     },
     zh: {
+
+      process_title: "供货流程",
+      process_lead: "从下单到您的仓库——六个清晰步骤。单证与报关由我们负责。",
+      pr_1_t: "下单", pr_1_d: "品种、数量与日期——经理报价",
+      pr_2_t: "采购", pr_2_d: "在农场与斗南市场选花",
+      pr_3_t: "质检", pr_3_d: "在自有仓库检验与包装",
+      pr_4_t: "发运", pr_4_d: "每箱二维码，冷藏 +2…+5°C",
+      pr_5_t: "报关", pr_5_d: "单证与植物检疫由我们办理",
+      pr_6_t: "送达", pr_6_d: "送到俄罗斯或独联体您的仓库",
+
       nav_about: "关于我们", nav_infra: "基础设施", nav_services: "服务",
       nav_catalog: "目录", nav_price: "价格", nav_news: "新闻",
       nav_partners: "合作伙伴", nav_contact: "联系",
@@ -1643,6 +1808,63 @@
   var saved = 'ru';
   try { saved = localStorage.getItem('amma_lang') || 'ru'; } catch (e) {}
   apply(saved);
+})();
+</script>
+
+
+<script>
+(function () {
+  var ARTICLES = {
+    "1": {
+      img: "news-peonies.jpg",
+      date: "Сезон 2026",
+      title: "Сезон пионов в Куньмине: бронируем поставки заранее",
+      html: "<p><strong>Травянистые пионы</strong> — один из самых ожидаемых сезонов года, и Юньнань даёт их раньше всех в Китае. Тепличные партии выходят уже в декабре–январе, а основной объём и лучшее качество приходится на март–апрель: именно в апреле на куньминском цветочном аукционе наступает пик продаж пионов.</p><p>Благодаря эстафете регионов поставка растянута почти на полгода — с конца декабря до июня. Но качество, размер бутона и стойкость сильно зависят от месяца, сорта и обработки после среза.</p><p><strong>Что делаем мы.</strong> АММА фиксирует объёмы у проверенных хозяйств заранее, до старта активного спроса. Цветы срезаются под собранный заказ, проходят пред-охлаждение и контроль качества — мы не отправляем «складские» партии. Для клиентов это предсказуемая цена, ровный калибр и нормальная стойкость в вазе.</p><p>Каталог сортов и график доступности на сезон — по запросу. Присылайте объём и желаемые даты.</p>"
+    },
+    "2": {
+      img: "news-holiday.jpg",
+      date: "Зима–весна",
+      title: "Праздничный сезон: готовим поставки к Новому году, 14 февраля и 8 марта",
+      html: "<p>Праздники — период, когда на рынке цветов выигрывает не тот, кто быстрее купил, а тот, кто <strong>забронировал раньше</strong>. Накануне Дня святого Валентина и китайского Нового года опт в Доунане входит в пик, и цены на качественные сорта поднимаются заметно и быстро.</p><p>В декабре–январе в Юньнани снижается скорость роста цветов, а спрос в праздники растёт — рынок входит в дефицит. Отдельный пик — подготовка к 8 марта: лучшие партии разбирают заранее.</p><p><strong>Как мы работаем.</strong> Для новогодних, валентиновых и мартовских заказов закрываем объёмы и цену до начала ценового скачка. Фиксируем сорт, калибр и дату среза.</p><p>Рекомендуемый срок бронирования — <strong>за 3–4 недели</strong> до даты отгрузки. Напишите нам — рассчитаем стоимость и график под ваш праздничный объём.</p>"
+    },
+    "3": {
+      img: "news-truck.jpg",
+      date: "График поставок",
+      title: "Регулярные поставки раз в неделю: стабильный график для опта",
+      html: "<p>Мы закрепили <strong>еженедельный график отгрузок</strong> — регулярный заказ можно планировать на месяц вперёд, без авралов и «успеем ли к выходным».</p><p>Доунань — крупнейший в Китае оптовый хаб свежесрезанных цветов. Опираясь на эту инфраструктуру и прямую работу с хозяйствами, мы собрали устойчивый маршрут: срезка под заказ → пред-охлаждение → упаковка → отгрузка по фиксированному графику.</p><p><strong>Что получает клиент.</strong> Понятный цикл: заказ к определённому дню недели, стабильная отгрузка раз в неделю. Единый прайс с учтённой логистикой. Отчёт по каждой партии: сорт, количество, дата среза.</p><p>Хотите включить АММА в свой закупочный график? Напишите — согласуем день отгрузки, ассортимент и объём.</p>"
+    }
+  };
+
+  var modal = document.getElementById('news-modal');
+  if (!modal) return;
+  var img = document.getElementById('nm-img');
+  var date = document.getElementById('nm-date');
+  var title = document.getElementById('nm-title');
+  var body = document.getElementById('nm-body');
+
+  function openNews(id) {
+    var a = ARTICLES[id];
+    if (!a) return;
+    img.src = a.img; img.alt = a.title;
+    date.textContent = a.date;
+    title.textContent = a.title;
+    body.innerHTML = a.html;
+    modal.hidden = false;
+    modal.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeNews() {
+    modal.classList.remove('is-open');
+    modal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('[data-news]').forEach(function (card) {
+    card.addEventListener('click', function () { openNews(card.getAttribute('data-news')); });
+  });
+  document.getElementById('nm-close').addEventListener('click', closeNews);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeNews(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeNews(); });
 })();
 </script>
 
