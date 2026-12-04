@@ -524,6 +524,8 @@
     scrollbar-width: none;
   }
   .plant-carousel::-webkit-scrollbar { display: none; }
+  .plant-carousel { cursor: grab; }
+  .plant-carousel.is-dragging { cursor: grabbing; user-select: none; }
   .plant-slide {
     flex: 0 0 min(220px, 42vw);
     scroll-snap-align: center;
@@ -564,36 +566,55 @@
     filter: none;
   }
   
+  
+
+  
   #contact.contact-orchid {
     position: relative;
-    overflow: hidden;
-    background: #1a1f1c;
+    overflow: visible;
+    background: transparent;
+    padding-top: 120px;
   }
-  #contact.contact-orchid::before {
-    content: "";
-    position: absolute; inset: 0;
-    background: url("contact-orchid.jpg") center 40% / cover no-repeat;
+  #contact.contact-orchid .contact-bg {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    top: 100px;
+    border-radius: 28px 28px 0 0;
+    overflow: hidden;
     z-index: 0;
   }
-  #contact.contact-orchid::after {
-    content: "";
+  #contact.contact-orchid .contact-bg-img {
     position: absolute; inset: 0;
-    background: linear-gradient(90deg, rgba(15,18,16,.82) 0%, rgba(15,18,16,.55) 55%, rgba(15,18,16,.35) 100%);
-    z-index: 1;
+    background: url("contact-orchid.jpg") right center / cover no-repeat;
+    filter: brightness(0.55);
+  }
+  #contact.contact-orchid .contact-bg-dim {
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(15,18,16,.88) 0%, rgba(15,18,16,.62) 50%, rgba(15,18,16,.4) 100%);
+  }
+  #contact.contact-orchid .contact-orchid-pop {
+    position: absolute;
+    right: 4%;
+    top: -40px;
+    width: min(380px, 42vw);
+    height: auto;
+    z-index: 3;
+    pointer-events: none;
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,.25));
   }
   #contact.contact-orchid > .wrap {
-    position: relative; z-index: 2;
+    position: relative; z-index: 4;
   }
   #contact.contact-orchid .cta-box {
-    background: rgba(255,255,255,.12);
-    border: 1px solid rgba(255,255,255,.2);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.22);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     color: #fff;
   }
   #contact.contact-orchid .label { color: #b8dcc4; }
   #contact.contact-orchid h2 { color: #fff; }
-  #contact.contact-orchid p { color: rgba(255,255,255,.85) !important; }
+  #contact.contact-orchid p { color: rgba(255,255,255,.88) !important; }
   #contact.contact-orchid .btn-outline {
     border-color: rgba(255,255,255,.45);
     color: #fff;
@@ -601,6 +622,15 @@
   }
   #contact.contact-orchid .btn-outline:hover {
     background: rgba(255,255,255,.12);
+  }
+  @media (max-width: 800px) {
+    #contact.contact-orchid .contact-orchid-pop {
+      width: min(220px, 48vw);
+      top: -20px;
+      right: 2%;
+      opacity: 0.9;
+    }
+    #contact.contact-orchid { padding-top: 80px; }
   }
 
   /* Cards */
@@ -899,7 +929,7 @@
       <h2 style="font-size:clamp(28px,4vw,40px);margin-bottom:14px"><span data-i18n="infra_title">Мы не посредники — у нас есть ресурсы для полного контроля</span></h2>
       <p class="lead-infra"><span data-i18n="infra_lead">
         Склад консолидации, цех упаковки, автопарк и финансовая структура в Куньмине.
-        
+        Плюс склад в Москве для быстрой перегрузки и отправки по России.
       </span></p>
     </div>
     <div class="infra-grid">
@@ -1092,7 +1122,13 @@
         <div class="prod-price-row glass"><span class="prod-price">по запросу</span></div>
       </div>
 
-    
+    </div>
+
+    <p class="price-note reveal" style="margin-top:40px;text-align:center">
+      Сейчас стоят SVG-заглушки. Когда будут готовы фото — замените SVG на &lt;img src="имя-файла.webp" alt="..."&gt; внутри .floaty.
+      Анимация парения и тень пола сохранятся автоматически.
+    </p>
+  </div>
 </section>
 
 
@@ -1465,10 +1501,15 @@
 
 <!-- CTA / CONTACT -->
 <section class="section contact-orchid" id="contact">
+  <div class="contact-bg" aria-hidden="true">
+    <div class="contact-bg-img"></div>
+    <div class="contact-bg-dim"></div>
+  </div>
+  <img class="contact-orchid-pop" src="contact-orchid-cut.png" alt="" aria-hidden="true">
   <div class="wrap">
     <div class="cta-box glass reveal">
       <div>
-        <div class="label" style="margin-bottom:10px">Связаться</div>
+        <div class="label" style="margin-bottom:10px" data-i18n="contact_label">Связаться</div>
         <h2 data-i18n="contact_title">Готовы рассчитать поставку или выслать полный прайс</h2>
         <p style="margin-top:12px;color:var(--muted);max-width:42ch"><span data-i18n="contact_lead">Напишите объём, позиции и город доставки — подготовим коммерческое предложение.</span></p>
       </div>
@@ -1488,7 +1529,7 @@
       <div>
         <img src="amma-logo.png" alt="AMMA Flowers Co." class="footer-logo">
         <p>Kunming Amma Flowers Co., Ltd.<br>Полный цикл поставок из Куньмина</p>
-        <p style="margin-top:8px">Москва · логистический хаб М9</p>
+        <p style="margin-top:8px">Москва · склад</p>
       </div>
       <div>
         <h4>Разделы</h4>
@@ -1719,7 +1760,7 @@
       about_4_t: "Прозрачные расчёты", about_4_d: "Собственные торговые дома и юридически чистые сделки для РФ и СНГ.",
       infra_label: "Собственная инфраструктура",
       infra_title: "Мы не посредники — у нас есть ресурсы для полного контроля",
-      infra_lead: "Склад консолидации, цех упаковки, автопарк и финансовая структура в Куньмине. Плюс логистический хаб М9 в Москве для быстрой перегрузки и отправки по России.",
+      infra_lead: "Склад консолидации, цех упаковки, автопарк и финансовая структура в Куньмине. Плюс склад в Москве для быстрой перегрузки и отправки по России.",
       infra_1_t: "Склад консолидации", infra_1_d: "Сбор партий от разных поставщиков в единый груз. Бережная приёмка и хранение с температурным контролем.",
       infra_2_t: "Цех упаковки", infra_2_d: "Подготовка товара по вашему стандарту: брендированные этикетки, особая упаковка для сохранения свежести.",
       infra_3_t: "Собственный автопарк", infra_3_d: "Оперативная логистика внутри Китая. Забираем цветы напрямую с ферм и рынков без лишних звеньев.",
@@ -1751,7 +1792,7 @@
       contact_tg: "Написать менеджеру в Telegram",
       contact_wa: "WhatsApp",
       footer_tag: "Полный цикл поставок из Куньмина",
-      footer_moscow: "Москва · логистический хаб М9",
+      footer_moscow: "Москва · склад",
       footer_sections: "Разделы", footer_clients: "Клиентам", footer_contacts: "Контакты",
       footer_offer: "Оферта", footer_privacy: "Политика персональных данных"
     },
@@ -1795,7 +1836,7 @@
       about_4_t: "Transparent payments", about_4_d: "Own trading houses and clean legal deals for Russia and the CIS.",
       infra_label: "Own infrastructure",
       infra_title: "We are not middlemen — we control the chain",
-      infra_lead: "Consolidation warehouse, packing shop, fleet and finance structure in Kunming. Plus M9 logistics hub in Moscow for fast cross-dock and distribution across Russia.",
+      infra_lead: "Consolidation warehouse, packing shop, fleet and finance structure in Kunming. Plus a warehouse in Moscow for fast cross-dock and distribution across Russia.",
       infra_1_t: "Consolidation warehouse", infra_1_d: "Combine lots from different suppliers into one shipment. Careful receiving and temperature-controlled storage.",
       infra_2_t: "Packing line", infra_2_d: "Prep to your standard: branded labels and packing that protects freshness.",
       infra_3_t: "Own fleet", infra_3_d: "Fast inland logistics in China. Direct pickup from farms and markets.",
@@ -1827,7 +1868,7 @@
       contact_tg: "Message manager on Telegram",
       contact_wa: "WhatsApp",
       footer_tag: "Full-cycle supply from Kunming",
-      footer_moscow: "Moscow · M9 logistics hub",
+      footer_moscow: "Moscow · warehouse",
       footer_sections: "Sections", footer_clients: "Clients", footer_contacts: "Contacts",
       footer_offer: "Terms", footer_privacy: "Privacy policy"
     },
@@ -1871,7 +1912,7 @@
       about_4_t: "透明结算", about_4_d: "自有贸易公司，合规清关与对俄/独联体结算。",
       infra_label: "自有基础设施",
       infra_title: "我们不是中间商——链路由我们掌控",
-      infra_lead: "昆明集货仓、包装车间、车队与财务结构；莫斯科 M9 物流枢纽，便于快速中转与分拨。",
+      infra_lead: "昆明集货仓、包装车间、车队与财务结构；莫斯科仓库，便于快速中转与分拨。",
       infra_1_t: "集货仓库", infra_1_d: "多供应商货物合并发运。细心收货与温控仓储。",
       infra_2_t: "包装车间", infra_2_d: "按您的标准准备：品牌标签与保鲜包装。",
       infra_3_t: "自有车队", infra_3_d: "中国境内高效物流，直接从农场与市场提货。",
@@ -1903,7 +1944,7 @@
       contact_tg: "Telegram 联系经理",
       contact_wa: "WhatsApp",
       footer_tag: "昆明全链路供应",
-      footer_moscow: "莫斯科 · M9 物流枢纽",
+      footer_moscow: "莫斯科 · 仓库",
       footer_sections: "栏目", footer_clients: "客户", footer_contacts: "联系方式",
       footer_offer: "条款", footer_privacy: "隐私政策"
     }
@@ -1990,6 +2031,7 @@
 </script>
 
 
+
 <script>
 (function () {
   var track = document.getElementById('plant-carousel');
@@ -2006,8 +2048,38 @@
   if (next) next.addEventListener('click', function () {
     track.scrollBy({ left: step(), behavior: 'smooth' });
   });
+  // Mouse wheel -> horizontal scroll
+  track.addEventListener('wheel', function (e) {
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      e.preventDefault();
+      track.scrollBy({ left: e.deltaY, behavior: 'auto' });
+    }
+  }, { passive: false });
+  // Drag with mouse
+  var isDown = false, startX = 0, scrollLeft = 0;
+  track.addEventListener('mousedown', function (e) {
+    isDown = true;
+    track.classList.add('is-dragging');
+    startX = e.pageX - track.offsetLeft;
+    scrollLeft = track.scrollLeft;
+  });
+  window.addEventListener('mouseup', function () {
+    isDown = false;
+    track.classList.remove('is-dragging');
+  });
+  track.addEventListener('mouseleave', function () {
+    isDown = false;
+    track.classList.remove('is-dragging');
+  });
+  track.addEventListener('mousemove', function (e) {
+    if (!isDown) return;
+    e.preventDefault();
+    var x = e.pageX - track.offsetLeft;
+    track.scrollLeft = scrollLeft - (x - startX);
+  });
 })();
 </script>
+
 
 </body>
 </html>
