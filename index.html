@@ -298,6 +298,102 @@
     margin-bottom: 10px;
   }
 
+  
+  #infra.infra-section {
+    position: relative;
+    background: #1a1d20;
+    overflow: hidden;
+    color: #fff;
+  }
+  #infra.infra-section::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: url("truck.jpg") center/cover no-repeat;
+    z-index: 0;
+  }
+  #infra.infra-section::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(12,16,14,.55) 0%, rgba(12,16,14,.72) 45%, rgba(12,16,14,.92) 100%);
+    z-index: 1;
+  }
+  #infra.infra-section > .wrap {
+    position: relative; z-index: 2;
+  }
+  #infra.infra-section .label { color: #9FC2AA; }
+  #infra.infra-section h2 { color: #fff; }
+  #infra.infra-section .lead-infra { color: rgba(255,255,255,.88); font-size: 17px; max-width: 52ch; margin-bottom: 36px; }
+  #infra.infra-section .infra-item {
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.16);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #fff;
+  }
+  #infra.infra-section .infra-item h3 { color: #fff; }
+  #infra.infra-section .infra-item p { color: rgba(255,255,255,.78); }
+  #infra.infra-section .svc-icon {
+    background: rgba(255,255,255,.12);
+    color: #b8dcc4;
+  }
+
+  /* Services as scheme / timeline */
+  .svc-scheme {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0;
+    position: relative;
+    margin-top: 20px;
+  }
+  .svc-scheme::before {
+    content: "";
+    position: absolute;
+    top: 36px; left: 8%; right: 8%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(47,107,79,.35), transparent);
+    z-index: 0;
+  }
+  .svc-step {
+    text-align: center;
+    padding: 0 12px;
+    position: relative; z-index: 1;
+  }
+  .svc-step .svc-icon {
+    margin: 0 auto 16px;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid var(--line);
+    box-shadow: 0 8px 24px rgba(31,33,36,.06);
+  }
+  .svc-step h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+  .svc-step p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  @media (max-width: 900px) {
+    .svc-scheme { grid-template-columns: repeat(3, 1fr); gap: 28px 12px; }
+    .svc-scheme::before { display: none; }
+  }
+  @media (max-width: 560px) {
+    .svc-scheme { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* News with photos */
+  .news-card img {
+    width: 100%; height: 160px; object-fit: cover;
+    border-radius: 14px; margin-bottom: 4px;
+  }
+  .news-card {
+    overflow: hidden;
+  }
+
   /* Cards */
   .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
   .card {
@@ -468,7 +564,6 @@
       <a href="#infra">Инфраструктура</a>
       <a href="#services">Услуги</a>
       <a href="#catalog">Каталог</a>
-      <a href="#potted">Горшечные</a>
       <a href="#price">Прайс</a>
       <a href="#news">Новости</a>
       <a href="#partners">Партнёры</a>
@@ -476,7 +571,7 @@
     </nav>
     <div class="header-actions">
       <button type="button" class="lang-btn" data-amma-lang aria-label="Язык">中文</button>
-      <a href="#contact" class="btn header-cta">Связаться</a>
+      <a href="https://t.me/Amma_Flowers_bot" target="_blank" rel="noopener" class="btn header-cta">Связаться</a>
     </div>
   </header>
 </div>
@@ -497,7 +592,7 @@
       <p class="lead reveal reveal-delay-2">Собственный склад, упаковка, автопарк и торговые дома. Контроль качества на каждом этапе — от фермы до вашего склада.</p>
       <div class="hero-actions reveal reveal-delay-3">
         <a href="#catalog" class="btn btn-dark">Смотреть каталог</a>
-        <a href="#contact" class="btn btn-ghost">Получить коммерческое предложение</a>
+        <a href="https://t.me/Amma_Flowers_bot" target="_blank" rel="noopener" class="btn btn-ghost">Написать менеджеру</a>
       </div>
     </div>
   </div>
@@ -584,21 +679,16 @@
 </section>
 
 <!-- INFRASTRUCTURE -->
-<section class="section" id="infra" style="background:#fff">
+<section class="section infra-section" id="infra">
   <div class="wrap">
-    <div class="infra-hero reveal">
-      <img class="infra-hero-bg" src="truck.jpg" alt="Автопарк АММА — рефрижератор AMMA FLOWERS">
-      <div class="infra-hero-overlay"></div>
-      <div class="infra-hero-content">
-        <div class="label" style="margin-bottom:12px">Собственная инфраструктура</div>
-        <h2 style="font-size:clamp(28px,4vw,40px)">Мы не посредники — у нас есть ресурсы для полного контроля</h2>
-        <p>
-          Склад консолидации, цех упаковки, автопарк и финансовая структура в Куньмине.
-          Плюс логистический хаб М9 в Москве для быстрой перегрузки и отправки по России.
-        </p>
-      </div>
+    <div class="reveal" style="max-width:640px;margin-bottom:8px">
+      <div class="label" style="margin-bottom:12px">Собственная инфраструктура</div>
+      <h2 style="font-size:clamp(28px,4vw,40px);margin-bottom:14px">Мы не посредники — у нас есть ресурсы для полного контроля</h2>
+      <p class="lead-infra">
+        Склад консолидации, цех упаковки, автопарк и финансовая структура в Куньмине.
+        Плюс логистический хаб М9 в Москве для быстрой перегрузки и отправки по России.
+      </p>
     </div>
-
     <div class="infra-grid">
       <div class="infra-item reveal">
         <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21V12h6v9"/><path d="M3 11h18"/></svg></div>
@@ -627,23 +717,42 @@
 <!-- SERVICES -->
 <section class="section" id="services">
   <div class="wrap">
-    <div class="reveal">
+    <div class="reveal" style="text-align:center;max-width:640px;margin:0 auto 48px">
       <div class="label" style="margin-bottom:12px">Услуги</div>
-      <h2 style="font-size:clamp(28px,4vw,40px);margin-bottom:36px">Что мы делаем для флористов и оптовиков</h2>
+      <h2 style="font-size:clamp(28px,4vw,40px);margin-bottom:12px">Как мы работаем</h2>
+      <p style="color:var(--muted);font-size:16px">Полный цикл — от поиска на ферме до вашей полки. Шесть шагов без лишних посредников.</p>
     </div>
-    <div class="grid-3">
-      <div class="card reveal" style="background:#fff;border:1px solid var(--line)">
-      <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg></div><h3>Поиск и закупка под ключ</h3><p>Подбираем позиции у производителей Юньнани, заключаем прямые договоры, контролируем качество на месте.</p></div>
-      <div class="card reveal reveal-delay-1" style="background:#fff;border:1px solid var(--line)">
-      <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="8" width="7" height="10" rx="1.5"/><rect x="14" y="5" width="7" height="13" rx="1.5"/><path d="M10 13h4"/></svg></div><h3>Консолидация партий</h3><p>Собираем товар от разных поставщиков на своём складе и отправляем одной машиной — экономия на логистике.</p></div>
-      <div class="card reveal reveal-delay-2" style="background:#fff;border:1px solid var(--line)">
-      <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8l8-4 8 4v8l-8 4-8-4V8z"/><path d="M12 12v8M4 8l8 4 8-4"/></svg></div><h3>Переупаковка и маркировка</h3><p>Готовим товар к продаже в вашем магазине: этикетки, упаковка, сортировка по вашим требованиям.</p></div>
-      <div class="card reveal" style="background:#fff;border:1px solid var(--line)">
-      <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="7" width="15" height="10" rx="1.5"/><path d="M16 10h4l3 3v4h-7V10z"/><circle cx="5.5" cy="18.5" r="1.8"/><circle cx="18.5" cy="18.5" r="1.8"/></svg></div><h3>Доставка крупных партий</h3><p>От одной паллеты. Рефрижераторы, температурный режим +2…+5 °C, маршруты в Россию и СНГ.</p></div>
-      <div class="card reveal reveal-delay-1" style="background:#fff;border:1px solid var(--line)">
-      <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div><h3>Документы и расчёты</h3><p>Организуем удобные и безопасные расчёты через собственные торговые дома. Полное сопровождение сделки.</p></div>
-      <div class="card reveal reveal-delay-2" style="background:#fff;border:1px solid var(--line)">
-      <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.5 5.5L20 10l-4.5 3.5L17 20l-5-3-5 3 1.5-6.5L4 10l5.5-1.5L12 3z"/></svg></div><h3>Сложные и сборные заказы</h3><p>Редкие сорта, миксы, нестандартные объёмы — работаем гибко и быстро.</p></div>
+    <div class="svc-scheme reveal">
+      <div class="svc-step">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg></div>
+        <h3>Поиск и закупка</h3>
+        <p>Прямые договоры с производителями Юньнани</p>
+      </div>
+      <div class="svc-step">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="8" width="7" height="10" rx="1.5"/><rect x="14" y="5" width="7" height="13" rx="1.5"/><path d="M10 13h4"/></svg></div>
+        <h3>Консолидация</h3>
+        <p>Сбор партий на своём складе в одну отправку</p>
+      </div>
+      <div class="svc-step">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8l8-4 8 4v8l-8 4-8-4V8z"/><path d="M12 12v8M4 8l8 4 8-4"/></svg></div>
+        <h3>Упаковка</h3>
+        <p>Маркировка и подготовка под ваш магазин</p>
+      </div>
+      <div class="svc-step">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="7" width="15" height="10" rx="1.5"/><path d="M16 10h4l3 3v4h-7V10z"/><circle cx="5.5" cy="18.5" r="1.8"/><circle cx="18.5" cy="18.5" r="1.8"/></svg></div>
+        <h3>Доставка</h3>
+        <p>Рефрижераторы +2…+5 °C в РФ и СНГ</p>
+      </div>
+      <div class="svc-step">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div>
+        <h3>Документы</h3>
+        <p>Расчёты через торговые дома</p>
+      </div>
+      <div class="svc-step">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.5 5.5L20 10l-4.5 3.5L17 20l-5-3-5 3 1.5-6.5L4 10l5.5-1.5L12 3z"/></svg></div>
+        <h3>Сложные заказы</h3>
+        <p>Редкие сорта, миксы, сборные позиции</p>
+      </div>
     </div>
   </div>
 </section>
@@ -1012,7 +1121,7 @@
 </section>
 
 <!-- NEWS -->
-<section class="section" id="news">
+<section class="section" id="news" style="background:#fff">
   <div class="wrap">
     <div class="reveal">
       <div class="label" style="margin-bottom:12px">Новости</div>
@@ -1020,21 +1129,30 @@
     </div>
     <div class="news-grid">
       <article class="news-card reveal">
+        <img src="truck.jpg" alt="Автопарк АММА" loading="lazy">
         <div class="news-date">24.11.2026</div>
         <h3>Обновлён оптовый прайс на срезку</h3>
-        <p>Актуальные цены на хризантему «Пинг-понг», маттиолу, гвоздику, гортензию и зелень. Полный файл доступен по запросу.</p>
+        <p>Актуальные цены на хризантему, маттиолу, гвоздику, гортензию и зелень. Полный файл — по запросу.</p>
       </article>
       <article class="news-card reveal reveal-delay-1">
+        <img src="chrysanthemum.png" alt="Срезка" loading="lazy" style="object-fit:contain;background:#f3f2ef">
         <div class="news-date">Ноябрь 2026</div>
         <h3>Расширили зону упаковки в Куньмине</h3>
-        <p>Теперь быстрее готовим брендированную упаковку и нестандартные требования клиентов. Срок сборки сборных партий сократился.</p>
+        <p>Быстрее готовим брендированную упаковку и нестандартные требования клиентов.</p>
       </article>
       <article class="news-card reveal reveal-delay-2">
+        <img src="hydrangea.png" alt="Гортензия" loading="lazy" style="object-fit:contain;background:#f3f2ef">
         <div class="news-date">Осень 2026</div>
         <h3>Работаем через терминал ТЛТ М9</h3>
-        <p>Для удобства клиентов используем современный таможенно-логистический терминал с фитосанитарным контролем и лабораторией.</p>
+        <p>Современный таможенно-логистический терминал с фитосанитарным контролем.</p>
       </article>
     </div>
+    <!-- 
+      КАК ОБНОВЛЯТЬ НОВОСТИ:
+      1) Простой способ: отредактировать три блока .news-card выше (дата, заголовок, текст, src картинки).
+      2) Удобнее позже: вынести новости в файл news.json и подгружать скриптом — могу добавить по запросу.
+      3) Картинки кладите в корень репозитория рядом с index.html.
+    -->
   </div>
 </section>
 
@@ -1079,14 +1197,12 @@
       <div>
         <div class="label" style="margin-bottom:10px">Связаться</div>
         <h2>Готовы рассчитать поставку или выслать полный прайс</h2>
-        <p style="margin-top:12px;color:var(--muted);max-width:42ch">
-          Напишите объём, интересующие позиции и город доставки — подготовим коммерческое предложение.
-        </p>
+        <p style="margin-top:12px;color:var(--muted);max-width:42ch">Напишите объём, позиции и город доставки — подготовим коммерческое предложение.</p>
       </div>
       <div style="display:flex;flex-direction:column;gap:12px;min-width:240px">
-        <a href="tel:+79684005380" class="btn btn-dark">+7 968 400 5380</a>
+        <a href="https://t.me/Amma_Flowers_bot" target="_blank" rel="noopener" class="btn btn-dark">Написать менеджеру в Telegram</a>
+        <a href="https://wa.me/79771667788" target="_blank" rel="noopener" class="btn btn-outline">WhatsApp</a>
         <a href="mailto:manager@ammaflowers.ru" class="btn btn-outline">manager@ammaflowers.ru</a>
-        <a href="https://t.me/Amma_Flowers" target="_blank" rel="noopener" class="btn btn-outline">Telegram-канал</a>
       </div>
     </div>
   </div>
@@ -1116,9 +1232,9 @@
       </div>
       <div>
         <h4>Контакты</h4>
-        <a href="tel:+79684005380" style="color:#fff;font-weight:700">+7 968 400 5380</a>
+        <a href="https://t.me/Amma_Flowers_bot" target="_blank" rel="noopener" style="color:#fff;font-weight:700">Telegram-бот</a>
+        <a href="https://wa.me/79771667788" target="_blank" rel="noopener">WhatsApp</a>
         <a href="mailto:manager@ammaflowers.ru">manager@ammaflowers.ru</a>
-        <a href="https://t.me/Amma_Flowers" target="_blank" rel="noopener">Telegram</a>
       </div>
     </div>
     <div class="footer-bottom">
