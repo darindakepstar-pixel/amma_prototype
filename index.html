@@ -264,6 +264,40 @@
   }
   .infra-photo img { width: 100%; height: 280px; object-fit: cover; display: block; }
 
+  
+  .infra-hero {
+    position: relative;
+    border-radius: 28px;
+    overflow: hidden;
+    min-height: 420px;
+    display: flex;
+    align-items: flex-end;
+    margin-bottom: 28px;
+    background: #1a1d20;
+  }
+  .infra-hero-bg {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  .infra-hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(15,20,18,.35) 0%, rgba(15,20,18,.55) 40%, rgba(15,20,18,.88) 100%);
+  }
+  .infra-hero-content {
+    position: relative; z-index: 2;
+    padding: 40px 36px;
+    color: #fff;
+    max-width: 640px;
+  }
+  .infra-hero-content .label { color: #9FC2AA; }
+  .infra-hero-content h2 { color: #fff; margin-bottom: 12px; }
+  .infra-hero-content p { color: rgba(255,255,255,.88); font-size: 16px; }
+  .infra-item .svc-icon {
+    margin-bottom: 10px;
+  }
+
   /* Cards */
   .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
   .card {
@@ -552,25 +586,40 @@
 <!-- INFRASTRUCTURE -->
 <section class="section" id="infra" style="background:#fff">
   <div class="wrap">
-    <div class="reveal">
-      <div class="label" style="margin-bottom:12px">Собственная инфраструктура</div>
-      <h2 style="font-size:clamp(28px,4vw,40px);margin-bottom:12px;max-width:18ch">Мы не посредники — у нас есть ресурсы для полного контроля</h2>
-      <p style="font-size:17px;color:var(--muted);max-width:52ch;margin-bottom:36px">
-        Склад консолидации, цех упаковки, автопарк и финансовая структура в Куньмине.
-        Плюс логистический хаб М9 в Москве для быстрой перегрузки и отправки по России.
-      </p>
-    </div>
-    <div class="infra-grid">
-    <div class="infra-photo reveal">
-      <img src="truck.jpg" alt="Автопарк АММА — рефрижератор с брендингом AMMA FLOWERS" loading="lazy">
+    <div class="infra-hero reveal">
+      <img class="infra-hero-bg" src="truck.jpg" alt="Автопарк АММА — рефрижератор AMMA FLOWERS">
+      <div class="infra-hero-overlay"></div>
+      <div class="infra-hero-content">
+        <div class="label" style="margin-bottom:12px">Собственная инфраструктура</div>
+        <h2 style="font-size:clamp(28px,4vw,40px)">Мы не посредники — у нас есть ресурсы для полного контроля</h2>
+        <p>
+          Склад консолидации, цех упаковки, автопарк и финансовая структура в Куньмине.
+          Плюс логистический хаб М9 в Москве для быстрой перегрузки и отправки по России.
+        </p>
+      </div>
     </div>
 
-      <div class="infra-item reveal"><h3>Склад консолидации</h3><p>Сбор партий от разных поставщиков в единый груз. Бережная приёмка и хранение с температурным контролем.</p></div>
-      <div class="infra-item reveal reveal-delay-1"><h3>Цех упаковки</h3><p>Подготовка товара по вашему стандарту: брендированные этикетки, особая упаковка для сохранения свежести.</p></div>
-      <div class="infra-item reveal reveal-delay-2"><h3>Собственный автопарк</h3><p>Оперативная логистика внутри Китая. Забираем цветы напрямую с ферм и рынков без лишних звеньев.</p></div>
-      <div class="infra-item reveal reveal-delay-3"><h3>Торговые дома</h3><p>Прозрачные расчёты и юридическая чистота сделок. Удобный финансовый сервис для клиентов из РФ и СНГ.</p></div>
-      <div class="infra-item reveal"><h3>Логистический хаб М9</h3><p>Ключевой узел в Москве: быстрая перегрузка, самовывоз или дальнейшая отправка по регионам с соблюдением температуры.</p></div>
-      <div class="infra-item reveal reveal-delay-1"><h3>Фитосанитарный контроль</h3><p>Работаем с терминалами, где есть лабораторная инфраструктура и представители Россельхознадзора.</p></div>
+    <div class="infra-grid">
+      <div class="infra-item reveal">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21V12h6v9"/><path d="M3 11h18"/></svg></div>
+        <h3>Склад консолидации</h3>
+        <p>Сбор партий от разных поставщиков в единый груз. Бережная приёмка и хранение с температурным контролем.</p>
+      </div>
+      <div class="infra-item reveal reveal-delay-1">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8l8-4 8 4v8l-8 4-8-4V8z"/><path d="M12 12v8M4 8l8 4 8-4"/></svg></div>
+        <h3>Цех упаковки</h3>
+        <p>Подготовка товара по вашему стандарту: брендированные этикетки, особая упаковка для сохранения свежести.</p>
+      </div>
+      <div class="infra-item reveal reveal-delay-2">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="7" width="15" height="10" rx="1.5"/><path d="M16 10h4l3 3v4h-7V10z"/><circle cx="5.5" cy="18.5" r="1.8"/><circle cx="18.5" cy="18.5" r="1.8"/></svg></div>
+        <h3>Собственный автопарк</h3>
+        <p>Оперативная логистика внутри Китая. Забираем цветы напрямую с ферм и рынков без лишних звеньев.</p>
+      </div>
+      <div class="infra-item reveal reveal-delay-3">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div>
+        <h3>Торговые дома</h3>
+        <p>Прозрачные расчёты и юридическая чистота сделок. Удобный финансовый сервис для клиентов из РФ и СНГ.</p>
+      </div>
     </div>
   </div>
 </section>
