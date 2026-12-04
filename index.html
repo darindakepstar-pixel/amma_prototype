@@ -4,8 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Дария Кромберг">
+<meta property="og:type" content="website">
+<meta property="og:title" content="АММА — прямые поставки цветов из Куньмина">
+<meta property="og:description" content="Полный цикл поставок цветочной продукции из Китая в Россию и СНГ. Опт для флористов и бизнеса.">
+<meta property="og:locale" content="ru_RU">
 <meta name="description" content="АММА — полный цикл поставок цветочной продукции из Куньмина в Россию и СНГ. Опт для флористов и бизнеса.">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
+<meta name="googlebot" content="index, follow">
 <title>АММА — прямые поставки из Куньмина</title>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -131,17 +136,24 @@
     box-shadow: 0 4px 14px rgba(31,33,36,.08); color: var(--ink);
   }
   .header-actions { display: flex; align-items: center; gap: 8px; }
+
+  .lang-switch { display: flex; gap: 4px; align-items: center; }
   .lang-btn {
-    min-height: 40px; min-width: 52px; border-radius: 999px;
-    border: 1px solid rgba(255,255,255,.4); background: rgba(255,255,255,.12);
-    color: #fff; font-weight: 800; font-size: 14px; cursor: pointer; padding: 0 12px;
-    transition: background .3s, border-color .3s, color .3s;
+    min-height: 36px; min-width: 40px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.1);
+    color: #fff; font-weight: 700; font-size: 12px; cursor: pointer; padding: 0 10px;
+    transition: background .3s, border-color .3s, color .3s, opacity .3s;
+    opacity: .75;
   }
-  .lang-btn:hover { background: rgba(255,255,255,.22); }
+  .lang-btn.is-active { opacity: 1; background: rgba(255,255,255,.28); border-color: rgba(255,255,255,.7); }
+  .lang-btn:hover { opacity: 1; background: rgba(255,255,255,.22); }
   .header-wrap.scrolled .lang-btn {
-    border-color: rgba(255,255,255,.9); background: rgba(255,255,255,.55); color: var(--ink);
+    border-color: rgba(31,33,36,.12); background: rgba(255,255,255,.55); color: var(--ink);
   }
-  .header-wrap.scrolled .lang-btn:hover { background: #fff; }
+  .header-wrap.scrolled .lang-btn.is-active {
+    background: var(--ink); color: #fff; border-color: var(--ink);
+  }
+
   .header-cta {
     background: rgba(255,255,255,.92); color: var(--ink); padding: 10px 18px; font-size: 14px;
   }
@@ -559,19 +571,23 @@
     <a href="#top" style="display:flex;align-items:center;padding:4px 0">
       <img src="amma-logo.png" alt="AMMA Flowers Co." class="logo-img">
     </a>
-    <nav aria-label="Разделы">
-      <a href="#about">О компании</a>
-      <a href="#infra">Инфраструктура</a>
-      <a href="#services">Услуги</a>
-      <a href="#catalog">Каталог</a>
-      <a href="#price">Прайс</a>
-      <a href="#news">Новости</a>
-      <a href="#partners">Партнёры</a>
-      <a href="#contact">Контакты</a>
+    <nav aria-label="Sections">
+      <a href="#about" data-i18n="nav_about">О компании</a>
+      <a href="#infra" data-i18n="nav_infra">Инфраструктура</a>
+      <a href="#services" data-i18n="nav_services">Услуги</a>
+      <a href="#catalog" data-i18n="nav_catalog">Каталог</a>
+      <a href="#price" data-i18n="nav_price">Прайс</a>
+      <a href="#news" data-i18n="nav_news">Новости</a>
+      <a href="#partners" data-i18n="nav_partners">Партнёры</a>
+      <a href="#contact" data-i18n="nav_contact">Контакты</a>
     </nav>
     <div class="header-actions">
-      <button type="button" class="lang-btn" data-amma-lang aria-label="Язык">中文</button>
-      <a href="https://t.me/Amma_Flowers_bot" target="_blank" rel="noopener" class="btn header-cta">Связаться</a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn is-active" data-lang="ru">RU</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="zh">中文</button>
+      </div>
+      <a href="https://t.me/Amma_Flowers_bot" target="_blank" rel="noopener" class="btn header-cta" data-i18n="cta_contact">Связаться</a>
     </div>
   </header>
 </div>
@@ -586,13 +602,13 @@
     <div class="wrap">
       <div class="hero-badge reveal">
         <span style="width:8px;height:8px;border-radius:50%;background:#7dcea0"></span>
-        Прямые поставки из Куньмина
+        <span data-i18n="hero_badge">Прямые поставки из Куньмина</span>
       </div>
-      <h1 class="reveal reveal-delay-1">Полный цикл поставок цветочной продукции из Куньмина в Россию и СНГ</h1>
-      <p class="lead reveal reveal-delay-2">Собственный склад, упаковка, автопарк и торговые дома. Контроль качества на каждом этапе — от фермы до вашего склада.</p>
+      <h1 class="reveal reveal-delay-1"><span data-i18n="hero_title">Полный цикл поставок цветочной продукции из Куньмина в Россию и СНГ</span></h1>
+      <p class="lead reveal reveal-delay-2"><span data-i18n="hero_lead">Собственный склад, упаковка, автопарк и торговые дома. Контроль качества на каждом этапе — от фермы до вашего склада.</span></p>
       <div class="hero-actions reveal reveal-delay-3">
-        <a href="#catalog" class="btn btn-dark">Смотреть каталог</a>
-        <a href="https://t.me/Amma_Flowers_bot" target="_blank" rel="noopener" class="btn btn-ghost">Написать менеджеру</a>
+        <a href="#catalog" class="btn btn-dark" data-i18n="hero_btn_catalog">Смотреть каталог</a>
+        <a href="https://t.me/Amma_Flowers_bot" target="_blank" rel="noopener" class="btn btn-ghost" data-i18n="hero_btn_manager">Написать менеджеру</a>
       </div>
     </div>
   </div>
@@ -603,22 +619,22 @@
   <div class="wrap">
     <div class="grid-3">
       <a href="#services" class="card glass reveal">
-        <div class="label">Для флористов</div>
-        <h3>Малый и средний опт</h3>
-        <p>Срезка и горшечные со склада в Москве и под заказ из Куньмина. Гибкие партии, консолидация, переупаковка.</p>
-        <div class="more">Подробнее →</div>
+        <div class="label" data-i18n="path_f_label">Для флористов</div>
+        <h3 data-i18n="path_f_title">Малый и средний опт</h3>
+        <p data-i18n="path_f_text">Срезка и горшечные со склада в Москве и под заказ из Куньмина. Гибкие партии, консолидация, переупаковка.</p>
+        <div class="more" data-i18n="path_f_more">Подробнее →</div>
       </a>
       <a href="#services" class="card glass reveal reveal-delay-1">
-        <div class="label">Крупный опт</div>
-        <h3>Поставки под заказ</h3>
-        <p>От одной паллеты. Прямые контракты с производителями Юньнани, собственная логистика и таможенное сопровождение.</p>
-        <div class="more">Рассчитать поставку →</div>
+        <div class="label" data-i18n="path_w_label">Крупный опт</div>
+        <h3 data-i18n="path_w_title">Поставки под заказ</h3>
+        <p data-i18n="path_w_text">От одной паллеты. Прямые контракты с производителями Юньнани, собственная логистика и таможенное сопровождение.</p>
+        <div class="more" data-i18n="path_w_more">Рассчитать поставку →</div>
       </a>
       <a href="#infra" class="card glass-dark reveal reveal-delay-2">
-        <div class="label" style="color:#9FC2AA">Инфраструктура</div>
-        <h3>Свой хаб в Куньмине</h3>
-        <p>Склад консолидации, цех упаковки, автопарк и торговые дома — полный контроль без посредников.</p>
-        <div class="more">Как мы работаем →</div>
+        <div class="label" style="color:#9FC2AA"><span data-i18n="path_i_label">Инфраструктура</span></div>
+        <h3 data-i18n="path_i_title">Свой хаб в Куньмине</h3>
+        <p data-i18n="path_i_text">Склад консолидации, цех упаковки, автопарк и торговые дома — полный контроль без посредников.</p>
+        <div class="more" data-i18n="path_i_more">Как мы работаем →</div>
       </a>
     </div>
   </div>
@@ -629,48 +645,48 @@
   <div class="wrap">
     <div class="about-grid">
       <div class="reveal">
-        <div class="label" style="margin-bottom:12px">О компании</div>
-        <h2 style="font-size:clamp(28px,4vw,40px);margin-bottom:20px">АММА — оператор полного цикла поставок из «цветочной столицы» Китая</h2>
+        <div class="label" style="margin-bottom:12px"><span data-i18n="about_label">О компании</span></div>
+        <h2 style="font-size:clamp(28px,4vw,40px);margin-bottom:20px"><span data-i18n="about_title">АММА — оператор полного цикла поставок из «цветочной столицы» Китая</span></h2>
         <p style="font-size:17px;color:var(--muted);margin-bottom:16px">
-          Kunming Amma Flowers Co., Ltd. специализируется на организации поставок цветочной продукции из Китая в Россию и страны СНГ.
+          <span data-i18n="about_p1">Kunming Amma Flowers Co., Ltd. специализируется на организации поставок цветочной продукции из Китая в Россию и страны СНГ.
           Офис и логистический хаб расположены в Куньмине — это прямой доступ к крупнейшим агроплощадкам провинции Юньнань.
-        </p>
+        </span></p>
         <p style="font-size:16px;color:var(--muted);margin-bottom:28px">
-          Мы обеспечиваем полный комплекс услуг: от поиска качественных позиций у производителей до оформления документов и организации транспортировки.
+          <span data-i18n="about_p2">Мы обеспечиваем полный комплекс услуг: от поиска качественных позиций у производителей до оформления документов и организации транспортировки.
           Благодаря прямой работе с поставщиками предлагаем широкий ассортимент, стабильное качество и конкурентоспособные условия.
-        </p>
+        </span></p>
         <div style="display:flex;flex-wrap:wrap;gap:10px">
-          <a href="#contact" class="btn btn-green">Обсудить поставку</a>
-          <a href="#price" class="btn btn-outline">Прайс-лист</a>
+          <a href="#contact" class="btn btn-green" data-i18n="about_btn1">Обсудить поставку</a>
+          <a href="#price" class="btn btn-outline" data-i18n="about_btn2">Прайс-лист</a>
         </div>
       </div>
       <div class="about-points">
         <div class="point glass reveal reveal-delay-1">
           <div class="point-num">01</div>
           <div>
-            <strong>Прямые договоры с производителями</strong>
-            <p style="font-size:14px;color:var(--muted);margin-top:4px">Исключаем лишние наценки и получаем приоритетный доступ к свежей срезке.</p>
+            <strong data-i18n="about_1_t">Прямые договоры с производителями</strong>
+            <p style="font-size:14px;color:var(--muted);margin-top:4px" data-i18n="about_1_d">Исключаем лишние наценки и получаем приоритетный доступ к свежей срезке.</p>
           </div>
         </div>
         <div class="point glass reveal reveal-delay-2">
           <div class="point-num">02</div>
           <div>
-            <strong>Контроль качества на своём складе</strong>
-            <p style="font-size:14px;color:var(--muted);margin-top:4px">Приёмка, переборка, правильное хранение и упаковка перед отправкой.</p>
+            <strong data-i18n="about_2_t">Контроль качества на своём складе</strong>
+            <p style="font-size:14px;color:var(--muted);margin-top:4px" data-i18n="about_2_d">Приёмка, переборка, правильное хранение и упаковка перед отправкой.</p>
           </div>
         </div>
         <div class="point glass reveal reveal-delay-3">
           <div class="point-num">03</div>
           <div>
-            <strong>Своя логистика в Куньмине</strong>
-            <p style="font-size:14px;color:var(--muted);margin-top:4px">Автопарк забирает товар оперативно — без задержек на чужих складах.</p>
+            <strong data-i18n="about_3_t">Своя логистика в Куньмине</strong>
+            <p style="font-size:14px;color:var(--muted);margin-top:4px" data-i18n="about_3_d">Автопарк забирает товар оперативно — без задержек на чужих складах.</p>
           </div>
         </div>
         <div class="point glass reveal reveal-delay-4">
           <div class="point-num">04</div>
           <div>
-            <strong>Прозрачные расчёты</strong>
-            <p style="font-size:14px;color:var(--muted);margin-top:4px">Собственные торговые дома и юридически чистые сделки для РФ и СНГ.</p>
+            <strong data-i18n="about_4_t">Прозрачные расчёты</strong>
+            <p style="font-size:14px;color:var(--muted);margin-top:4px" data-i18n="about_4_d">Собственные торговые дома и юридически чистые сделки для РФ и СНГ.</p>
           </div>
         </div>
       </div>
@@ -682,33 +698,33 @@
 <section class="section infra-section" id="infra">
   <div class="wrap">
     <div class="reveal" style="max-width:640px;margin-bottom:8px">
-      <div class="label" style="margin-bottom:12px">Собственная инфраструктура</div>
-      <h2 style="font-size:clamp(28px,4vw,40px);margin-bottom:14px">Мы не посредники — у нас есть ресурсы для полного контроля</h2>
-      <p class="lead-infra">
+      <div class="label" style="margin-bottom:12px"><span data-i18n="infra_label">Собственная инфраструктура</span></div>
+      <h2 style="font-size:clamp(28px,4vw,40px);margin-bottom:14px"><span data-i18n="infra_title">Мы не посредники — у нас есть ресурсы для полного контроля</span></h2>
+      <p class="lead-infra"><span data-i18n="infra_lead">
         Склад консолидации, цех упаковки, автопарк и финансовая структура в Куньмине.
         Плюс логистический хаб М9 в Москве для быстрой перегрузки и отправки по России.
-      </p>
+      </span></p>
     </div>
     <div class="infra-grid">
       <div class="infra-item reveal">
         <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21V12h6v9"/><path d="M3 11h18"/></svg></div>
-        <h3>Склад консолидации</h3>
-        <p>Сбор партий от разных поставщиков в единый груз. Бережная приёмка и хранение с температурным контролем.</p>
+        <h3 data-i18n="infra_1_t">Склад консолидации</h3>
+        <p data-i18n="infra_1_d">Сбор партий от разных поставщиков в единый груз. Бережная приёмка и хранение с температурным контролем.</p>
       </div>
       <div class="infra-item reveal reveal-delay-1">
         <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8l8-4 8 4v8l-8 4-8-4V8z"/><path d="M12 12v8M4 8l8 4 8-4"/></svg></div>
-        <h3>Цех упаковки</h3>
-        <p>Подготовка товара по вашему стандарту: брендированные этикетки, особая упаковка для сохранения свежести.</p>
+        <h3 data-i18n="infra_2_t">Цех упаковки</h3>
+        <p data-i18n="infra_2_d">Подготовка товара по вашему стандарту: брендированные этикетки, особая упаковка для сохранения свежести.</p>
       </div>
       <div class="infra-item reveal reveal-delay-2">
         <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="7" width="15" height="10" rx="1.5"/><path d="M16 10h4l3 3v4h-7V10z"/><circle cx="5.5" cy="18.5" r="1.8"/><circle cx="18.5" cy="18.5" r="1.8"/></svg></div>
-        <h3>Собственный автопарк</h3>
-        <p>Оперативная логистика внутри Китая. Забираем цветы напрямую с ферм и рынков без лишних звеньев.</p>
+        <h3 data-i18n="infra_3_t">Собственный автопарк</h3>
+        <p data-i18n="infra_3_d">Оперативная логистика внутри Китая. Забираем цветы напрямую с ферм и рынков без лишних звеньев.</p>
       </div>
       <div class="infra-item reveal reveal-delay-3">
         <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div>
-        <h3>Торговые дома</h3>
-        <p>Прозрачные расчёты и юридическая чистота сделок. Удобный финансовый сервис для клиентов из РФ и СНГ.</p>
+        <h3 data-i18n="infra_4_t">Торговые дома</h3>
+        <p data-i18n="infra_4_d">Прозрачные расчёты и юридическая чистота сделок. Удобный финансовый сервис для клиентов из РФ и СНГ.</p>
       </div>
     </div>
   </div>
@@ -719,39 +735,39 @@
   <div class="wrap">
     <div class="reveal" style="text-align:center;max-width:640px;margin:0 auto 48px">
       <div class="label" style="margin-bottom:12px">Услуги</div>
-      <h2 style="font-size:clamp(28px,4vw,40px);margin-bottom:12px">Как мы работаем</h2>
-      <p style="color:var(--muted);font-size:16px">Полный цикл — от поиска на ферме до вашей полки. Шесть шагов без лишних посредников.</p>
+      <h2 style="font-size:clamp(28px,4vw,40px);margin-bottom:12px" data-i18n="svc_title">Как мы работаем</h2>
+      <p style="color:var(--muted);font-size:16px"><span data-i18n="svc_lead">Полный цикл — от поиска на ферме до вашей полки. Шесть шагов без лишних посредников.</span></p>
     </div>
     <div class="svc-scheme reveal">
       <div class="svc-step">
         <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg></div>
-        <h3>Поиск и закупка</h3>
-        <p>Прямые договоры с производителями Юньнани</p>
+        <h3 data-i18n="svc_1_t">Поиск и закупка</h3>
+        <p data-i18n="svc_1_d">Прямые договоры с производителями Юньнани</p>
       </div>
       <div class="svc-step">
         <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="8" width="7" height="10" rx="1.5"/><rect x="14" y="5" width="7" height="13" rx="1.5"/><path d="M10 13h4"/></svg></div>
-        <h3>Консолидация</h3>
-        <p>Сбор партий на своём складе в одну отправку</p>
+        <h3 data-i18n="svc_2_t">Консолидация</h3>
+        <p data-i18n="svc_2_d">Сбор партий на своём складе в одну отправку</p>
       </div>
       <div class="svc-step">
         <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8l8-4 8 4v8l-8 4-8-4V8z"/><path d="M12 12v8M4 8l8 4 8-4"/></svg></div>
-        <h3>Упаковка</h3>
-        <p>Маркировка и подготовка под ваш магазин</p>
+        <h3 data-i18n="svc_3_t">Упаковка</h3>
+        <p data-i18n="svc_3_d">Маркировка и подготовка под ваш магазин</p>
       </div>
       <div class="svc-step">
         <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="7" width="15" height="10" rx="1.5"/><path d="M16 10h4l3 3v4h-7V10z"/><circle cx="5.5" cy="18.5" r="1.8"/><circle cx="18.5" cy="18.5" r="1.8"/></svg></div>
-        <h3>Доставка</h3>
-        <p>Рефрижераторы +2…+5 °C в РФ и СНГ</p>
+        <h3 data-i18n="svc_4_t">Доставка</h3>
+        <p data-i18n="svc_4_d">Рефрижераторы +2…+5 °C в РФ и СНГ</p>
       </div>
       <div class="svc-step">
         <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div>
-        <h3>Документы</h3>
-        <p>Расчёты через торговые дома</p>
+        <h3 data-i18n="svc_5_t">Документы</h3>
+        <p data-i18n="svc_5_d">Расчёты через торговые дома</p>
       </div>
       <div class="svc-step">
         <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.5 5.5L20 10l-4.5 3.5L17 20l-5-3-5 3 1.5-6.5L4 10l5.5-1.5L12 3z"/></svg></div>
-        <h3>Сложные заказы</h3>
-        <p>Редкие сорта, миксы, сборные позиции</p>
+        <h3 data-i18n="svc_6_t">Сложные заказы</h3>
+        <p data-i18n="svc_6_d">Редкие сорта, миксы, сборные позиции</p>
       </div>
     </div>
   </div>
@@ -764,10 +780,10 @@
     <div class="reveal" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:48px">
       <div>
         <div class="label" style="margin-bottom:12px">Каталог срезки</div>
-        <h2 style="font-size:clamp(28px,4vw,40px)">Популярные позиции</h2>
+        <h2 style="font-size:clamp(28px,4vw,40px)" data-i18n="cat_title">Популярные позиции</h2>
         <p style="font-size:15px;color:var(--muted);margin-top:8px">Цены Grade A · ¥ · FOB Куньмин · полный прайс по запросу</p>
       </div>
-      <a href="#contact" class="btn btn-green">Запросить полный прайс</a>
+      <a href="#contact" class="btn btn-green" data-i18n="cat_btn">Запросить полный прайс</a>
     </div>
 
     <div class="catalog-grid">
@@ -877,7 +893,13 @@
         <div class="prod-price-row glass"><span class="prod-price">по запросу</span></div>
       </div>
 
-  
+    </div>
+
+    <p class="price-note reveal" style="margin-top:40px;text-align:center">
+      Сейчас стоят SVG-заглушки. Когда будут готовы фото — замените SVG на &lt;img src="имя-файла.webp" alt="..."&gt; внутри .floaty.
+      Анимация парения и тень пола сохранятся автоматически.
+    </p>
+  </div>
 </section>
 
 
@@ -1119,26 +1141,26 @@
   <div class="wrap">
     <div class="reveal">
       <div class="label" style="margin-bottom:12px">Новости</div>
-      <h2 style="font-size:clamp(28px,4vw,40px);margin-bottom:28px">Что происходит в АММА</h2>
+      <h2 style="font-size:clamp(28px,4vw,40px);margin-bottom:28px" data-i18n="news_title">Что происходит в АММА</h2>
     </div>
     <div class="news-grid">
       <article class="news-card reveal">
         <img src="truck.jpg" alt="Автопарк АММА" loading="lazy">
         <div class="news-date">24.11.2026</div>
-        <h3>Обновлён оптовый прайс на срезку</h3>
-        <p>Актуальные цены на хризантему, маттиолу, гвоздику, гортензию и зелень. Полный файл — по запросу.</p>
+        <h3 data-i18n="news_1_t">Обновлён оптовый прайс на срезку</h3>
+        <p data-i18n="news_1_d">Актуальные цены на хризантему, маттиолу, гвоздику, гортензию и зелень. Полный файл — по запросу.</p>
       </article>
       <article class="news-card reveal reveal-delay-1">
         <img src="chrysanthemum.png" alt="Срезка" loading="lazy" style="object-fit:contain;background:#f3f2ef">
         <div class="news-date">Ноябрь 2026</div>
-        <h3>Расширили зону упаковки в Куньмине</h3>
-        <p>Быстрее готовим брендированную упаковку и нестандартные требования клиентов.</p>
+        <h3 data-i18n="news_2_t">Расширили зону упаковки в Куньмине</h3>
+        <p data-i18n="news_2_d">Быстрее готовим брендированную упаковку и нестандартные требования клиентов.</p>
       </article>
       <article class="news-card reveal reveal-delay-2">
         <img src="hydrangea.png" alt="Гортензия" loading="lazy" style="object-fit:contain;background:#f3f2ef">
         <div class="news-date">Осень 2026</div>
-        <h3>Работаем через терминал ТЛТ М9</h3>
-        <p>Современный таможенно-логистический терминал с фитосанитарным контролем.</p>
+        <h3 data-i18n="news_3_t">Работаем через терминал ТЛТ М9</h3>
+        <p data-i18n="news_3_d">Современный таможенно-логистический терминал с фитосанитарным контролем.</p>
       </article>
     </div>
     <!-- 
@@ -1155,27 +1177,27 @@
   <div class="wrap">
     <div class="reveal">
       <div class="label" style="margin-bottom:12px">Партнёры</div>
-      <h2 style="font-size:clamp(28px,4vw,40px);margin-bottom:12px">С кем мы работаем</h2>
+      <h2 style="font-size:clamp(28px,4vw,40px);margin-bottom:12px" data-i18n="part_title">С кем мы работаем</h2>
       <p style="font-size:16px;color:var(--muted);max-width:50ch;margin-bottom:28px">
         Надёжная инфраструктура на границе и в Москве — важная часть стабильных поставок.
       </p>
     </div>
     <div class="partners-grid">
       <div class="partner reveal">
-        <h3>ТЛТ М9</h3>
+        <h3 data-i18n="part_1_t">ТЛТ М9</h3>
         <p>
           ООО «ТЛТ М9» — современный таможенно-логистический терминал. Специализируется на обработке грузов, подлежащих фитосанитарному и ветеринарному контролю.
           На территории — лабораторная инфраструктура, представители таможни и Россельхознадзора.
         </p>
       </div>
       <div class="partner reveal reveal-delay-1">
-        <h3>Производители Юньнани</h3>
+        <h3 data-i18n="part_2_t">Производители Юньнани</h3>
         <p>
           Прямые контракты с фермами и рынками региона (включая Доунань). Стабильный доступ к свежей срезке и горшечным культурам без лишних посредников.
         </p>
       </div>
       <div class="partner reveal reveal-delay-2">
-        <h3>Логистические партнёры</h3>
+        <h3 data-i18n="part_3_t">Логистические партнёры</h3>
         <p>
           Рефрижераторные перевозки и таможенное сопровождение по маршрутам Китай → Россия / СНГ. Температурный контроль на всём пути.
         </p>
@@ -1190,12 +1212,12 @@
     <div class="cta-box glass reveal">
       <div>
         <div class="label" style="margin-bottom:10px">Связаться</div>
-        <h2>Готовы рассчитать поставку или выслать полный прайс</h2>
-        <p style="margin-top:12px;color:var(--muted);max-width:42ch">Напишите объём, позиции и город доставки — подготовим коммерческое предложение.</p>
+        <h2 data-i18n="contact_title">Готовы рассчитать поставку или выслать полный прайс</h2>
+        <p style="margin-top:12px;color:var(--muted);max-width:42ch"><span data-i18n="contact_lead">Напишите объём, позиции и город доставки — подготовим коммерческое предложение.</span></p>
       </div>
       <div style="display:flex;flex-direction:column;gap:12px;min-width:240px">
-        <a href="https://t.me/Amma_Flowers_bot" target="_blank" rel="noopener" class="btn btn-dark">Написать менеджеру в Telegram</a>
-        <a href="https://wa.me/79771667788" target="_blank" rel="noopener" class="btn btn-outline">WhatsApp</a>
+        <a href="https://t.me/Amma_Flowers_bot" target="_blank" rel="noopener" class="btn btn-dark" data-i18n="contact_tg">Написать менеджеру в Telegram</a>
+        <a href="https://wa.me/79771667788" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="contact_wa">WhatsApp</a>
         <a href="mailto:manager@ammaflowers.ru" class="btn btn-outline">manager@ammaflowers.ru</a>
       </div>
     </div>
@@ -1396,5 +1418,233 @@
   } catch (e) {}
 })();
 </script>
+
+<script>
+/* ===== i18n: RU / EN / ZH ===== */
+(function () {
+  var T = {
+    ru: {
+      nav_about: "О компании", nav_infra: "Инфраструктура", nav_services: "Услуги",
+      nav_catalog: "Каталог", nav_price: "Прайс", nav_news: "Новости",
+      nav_partners: "Партнёры", nav_contact: "Контакты",
+      cta_contact: "Связаться",
+      hero_badge: "Прямые поставки из Куньмина",
+      hero_title: "Полный цикл поставок цветочной продукции из Куньмина в Россию и СНГ",
+      hero_lead: "Собственный склад, упаковка, автопарк и торговые дома. Контроль качества на каждом этапе — от фермы до вашего склада.",
+      hero_btn_catalog: "Смотреть каталог",
+      hero_btn_manager: "Написать менеджеру",
+      path_f_label: "Для флористов", path_f_title: "Малый и средний опт",
+      path_f_text: "Срезка и горшечные со склада в Москве и под заказ из Куньмина. Гибкие партии, консолидация, переупаковка.",
+      path_f_more: "Подробнее →",
+      path_w_label: "Крупный опт", path_w_title: "Поставки под заказ",
+      path_w_text: "От одной паллеты. Прямые контракты с производителями Юньнани, собственная логистика и таможенное сопровождение.",
+      path_w_more: "Рассчитать поставку →",
+      path_i_label: "Инфраструктура", path_i_title: "Свой хаб в Куньмине",
+      path_i_text: "Склад консолидации, цех упаковки, автопарк и торговые дома — полный контроль без посредников.",
+      path_i_more: "Как мы работаем →",
+      about_label: "О компании",
+      about_title: "АММА — оператор полного цикла поставок из «цветочной столицы» Китая",
+      about_p1: "Kunming Amma Flowers Co., Ltd. специализируется на организации поставок цветочной продукции из Китая в Россию и страны СНГ. Офис и логистический хаб расположены в Куньмине — прямой доступ к крупнейшим агроплощадкам провинции Юньнань.",
+      about_p2: "Мы обеспечиваем полный комплекс услуг: от поиска качественных позиций у производителей до оформления документов и организации транспортировки.",
+      about_btn1: "Обсудить поставку", about_btn2: "Прайс-лист",
+      about_1_t: "Прямые договоры с производителями", about_1_d: "Исключаем лишние наценки и получаем приоритетный доступ к свежей срезке.",
+      about_2_t: "Контроль качества на своём складе", about_2_d: "Приёмка, переборка, правильное хранение и упаковка перед отправкой.",
+      about_3_t: "Своя логистика в Куньмине", about_3_d: "Автопарк забирает товар оперативно — без задержек на чужих складах.",
+      about_4_t: "Прозрачные расчёты", about_4_d: "Собственные торговые дома и юридически чистые сделки для РФ и СНГ.",
+      infra_label: "Собственная инфраструктура",
+      infra_title: "Мы не посредники — у нас есть ресурсы для полного контроля",
+      infra_lead: "Склад консолидации, цех упаковки, автопарк и финансовая структура в Куньмине. Плюс логистический хаб М9 в Москве для быстрой перегрузки и отправки по России.",
+      infra_1_t: "Склад консолидации", infra_1_d: "Сбор партий от разных поставщиков в единый груз. Бережная приёмка и хранение с температурным контролем.",
+      infra_2_t: "Цех упаковки", infra_2_d: "Подготовка товара по вашему стандарту: брендированные этикетки, особая упаковка для сохранения свежести.",
+      infra_3_t: "Собственный автопарк", infra_3_d: "Оперативная логистика внутри Китая. Забираем цветы напрямую с ферм и рынков без лишних звеньев.",
+      infra_4_t: "Торговые дома", infra_4_d: "Прозрачные расчёты и юридическая чистота сделок. Удобный финансовый сервис для клиентов из РФ и СНГ.",
+      svc_label: "Услуги", svc_title: "Как мы работаем",
+      svc_lead: "Полный цикл — от поиска на ферме до вашей полки. Шесть шагов без лишних посредников.",
+      svc_1_t: "Поиск и закупка", svc_1_d: "Прямые договоры с производителями Юньнани",
+      svc_2_t: "Консолидация", svc_2_d: "Сбор партий на своём складе в одну отправку",
+      svc_3_t: "Упаковка", svc_3_d: "Маркировка и подготовка под ваш магазин",
+      svc_4_t: "Доставка", svc_4_d: "Рефрижераторы +2…+5 °C в РФ и СНГ",
+      svc_5_t: "Документы", svc_5_d: "Расчёты через торговые дома",
+      svc_6_t: "Сложные заказы", svc_6_d: "Редкие сорта, миксы, сборные позиции",
+      cat_label: "Каталог срезки", cat_title: "Популярные позиции",
+      cat_sub: "Цены Grade A · ¥ · FOB Куньмин · полный прайс по запросу",
+      cat_btn: "Запросить полный прайс",
+      price_label: "Оптовый прайс", price_title: "Срезка · актуальный прайс",
+      news_label: "Новости", news_title: "Что происходит в АММА",
+      news_1_t: "Обновлён оптовый прайс на срезку", news_1_d: "Актуальные цены на хризантему, маттиолу, гвоздику, гортензию и зелень. Полный файл — по запросу.",
+      news_2_t: "Расширили зону упаковки в Куньмине", news_2_d: "Быстрее готовим брендированную упаковку и нестандартные требования клиентов.",
+      news_3_t: "Работаем через терминал ТЛТ М9", news_3_d: "Современный таможенно-логистический терминал с фитосанитарным контролем.",
+      part_label: "Партнёры", part_title: "С кем мы работаем",
+      part_lead: "Надёжная инфраструктура — часть стабильных поставок.",
+      part_1_t: "ТЛТ М9", part_1_d: "ООО «ТЛТ М9» — таможенно-логистический терминал с фитосанитарным контролем, лабораторией и представителями Россельхознадзора.",
+      part_2_t: "Производители Юньнани", part_2_d: "Прямые контракты с фермами и рынками региона. Стабильный доступ к свежей срезке без лишних посредников.",
+      part_3_t: "Логистические партнёры", part_3_d: "Рефрижераторные перевозки и таможенное сопровождение по маршрутам Китай → Россия / СНГ.",
+      contact_label: "Связаться",
+      contact_title: "Готовы рассчитать поставку или выслать полный прайс",
+      contact_lead: "Напишите объём, позиции и город доставки — подготовим коммерческое предложение.",
+      contact_tg: "Написать менеджеру в Telegram",
+      contact_wa: "WhatsApp",
+      footer_tag: "Полный цикл поставок из Куньмина",
+      footer_moscow: "Москва · логистический хаб М9",
+      footer_sections: "Разделы", footer_clients: "Клиентам", footer_contacts: "Контакты",
+      footer_offer: "Оферта", footer_privacy: "Политика персональных данных"
+    },
+    en: {
+      nav_about: "About", nav_infra: "Infrastructure", nav_services: "Services",
+      nav_catalog: "Catalog", nav_price: "Price list", nav_news: "News",
+      nav_partners: "Partners", nav_contact: "Contact",
+      cta_contact: "Contact us",
+      hero_badge: "Direct supply from Kunming",
+      hero_title: "Full-cycle flower supply from Kunming to Russia and the CIS",
+      hero_lead: "Own warehouse, packing, fleet and trading houses. Quality control at every step — from farm to your warehouse.",
+      hero_btn_catalog: "View catalog",
+      hero_btn_manager: "Message manager",
+      path_f_label: "For florists", path_f_title: "Small & mid wholesale",
+      path_f_text: "Cut flowers and potted plants from Moscow stock and made-to-order from Kunming. Flexible lots, consolidation, re-packing.",
+      path_f_more: "Learn more →",
+      path_w_label: "Large wholesale", path_w_title: "Order-based supply",
+      path_w_text: "From one pallet. Direct contracts with Yunnan growers, own logistics and customs support.",
+      path_w_more: "Request a quote →",
+      path_i_label: "Infrastructure", path_i_title: "Our hub in Kunming",
+      path_i_text: "Consolidation warehouse, packing line, fleet and trading houses — full control, no middlemen.",
+      path_i_more: "How we work →",
+      about_label: "About",
+      about_title: "AMMA — full-cycle supply operator from China’s “flower capital”",
+      about_p1: "Kunming Amma Flowers Co., Ltd. specializes in flower supply from China to Russia and the CIS. Our office and logistics hub are in Kunming — direct access to Yunnan’s major growing areas.",
+      about_p2: "We cover the full cycle: sourcing from growers, documentation and transport arrangement.",
+      about_btn1: "Discuss supply", about_btn2: "Price list",
+      about_1_t: "Direct contracts with growers", about_1_d: "No extra markups and priority access to fresh cuts.",
+      about_2_t: "Quality control in our warehouse", about_2_d: "Receiving, sorting, proper storage and packing before shipment.",
+      about_3_t: "Own logistics in Kunming", about_3_d: "Our fleet picks up product quickly — no delays at third-party warehouses.",
+      about_4_t: "Transparent payments", about_4_d: "Own trading houses and clean legal deals for Russia and the CIS.",
+      infra_label: "Own infrastructure",
+      infra_title: "We are not middlemen — we control the chain",
+      infra_lead: "Consolidation warehouse, packing shop, fleet and finance structure in Kunming. Plus M9 logistics hub in Moscow for fast cross-dock and distribution across Russia.",
+      infra_1_t: "Consolidation warehouse", infra_1_d: "Combine lots from different suppliers into one shipment. Careful receiving and temperature-controlled storage.",
+      infra_2_t: "Packing line", infra_2_d: "Prep to your standard: branded labels and packing that protects freshness.",
+      infra_3_t: "Own fleet", infra_3_d: "Fast inland logistics in China. Direct pickup from farms and markets.",
+      infra_4_t: "Trading houses", infra_4_d: "Transparent settlements and legal clarity. Convenient finance service for RF and CIS clients.",
+      svc_label: "Services", svc_title: "How we work",
+      svc_lead: "Full cycle — from farm sourcing to your shelf. Six steps, no extra middlemen.",
+      svc_1_t: "Sourcing", svc_1_d: "Direct contracts with Yunnan growers",
+      svc_2_t: "Consolidation", svc_2_d: "Combine lots in our warehouse into one shipment",
+      svc_3_t: "Packing", svc_3_d: "Labeling and prep for your store",
+      svc_4_t: "Delivery", svc_4_d: "Reefer trucks +2…+5 °C to Russia & CIS",
+      svc_5_t: "Documents", svc_5_d: "Settlements via trading houses",
+      svc_6_t: "Complex orders", svc_6_d: "Rare varieties, mixes, mixed loads",
+      cat_label: "Cut flower catalog", cat_title: "Popular items",
+      cat_sub: "Grade A prices · ¥ · FOB Kunming · full list on request",
+      cat_btn: "Request full price list",
+      price_label: "Wholesale price list", price_title: "Cut flowers · current list",
+      news_label: "News", news_title: "What’s new at AMMA",
+      news_1_t: "Cut flower price list updated", news_1_d: "Current prices for chrysanthemum, matthiola, carnation, hydrangea and greenery. Full file on request.",
+      news_2_t: "Expanded packing area in Kunming", news_2_d: "Faster branded packing and custom client requirements.",
+      news_3_t: "Working via TLT M9 terminal", news_3_d: "Modern customs & logistics terminal with phytosanitary control.",
+      part_label: "Partners", part_title: "Who we work with",
+      part_lead: "Reliable infrastructure is part of stable supply.",
+      part_1_t: "TLT M9", part_1_d: "TLT M9 is a customs & logistics terminal with phytosanitary control, lab facilities and Rosselkhoznadzor officers on site.",
+      part_2_t: "Yunnan growers", part_2_d: "Direct contracts with farms and markets. Stable access to fresh cuts without extra middlemen.",
+      part_3_t: "Logistics partners", part_3_d: "Reefer transport and customs support on China → Russia / CIS routes.",
+      contact_label: "Contact",
+      contact_title: "Ready to quote a shipment or send the full price list",
+      contact_lead: "Tell us volume, items and delivery city — we’ll prepare a commercial offer.",
+      contact_tg: "Message manager on Telegram",
+      contact_wa: "WhatsApp",
+      footer_tag: "Full-cycle supply from Kunming",
+      footer_moscow: "Moscow · M9 logistics hub",
+      footer_sections: "Sections", footer_clients: "Clients", footer_contacts: "Contacts",
+      footer_offer: "Terms", footer_privacy: "Privacy policy"
+    },
+    zh: {
+      nav_about: "关于我们", nav_infra: "基础设施", nav_services: "服务",
+      nav_catalog: "目录", nav_price: "价格", nav_news: "新闻",
+      nav_partners: "合作伙伴", nav_contact: "联系",
+      cta_contact: "联系我们",
+      hero_badge: "昆明直供",
+      hero_title: "从昆明到俄罗斯及独联体的全链路花卉供应",
+      hero_lead: "自有仓库、包装、车队与贸易公司。从农场到您的仓库，全程品质管控。",
+      hero_btn_catalog: "查看目录",
+      hero_btn_manager: "联系经理",
+      path_f_label: "花店批发", path_f_title: "中小批发",
+      path_f_text: "莫斯科现货切花与盆栽，也可从昆明按单采购。灵活批量、集货与再包装。",
+      path_f_more: "了解更多 →",
+      path_w_label: "大批发", path_w_title: "按单供应",
+      path_w_text: "从一托开始。与云南种植户直接签约，自有物流与报关支持。",
+      path_w_more: "获取报价 →",
+      path_i_label: "基础设施", path_i_title: "昆明自有枢纽",
+      path_i_text: "集货仓、包装线、车队与贸易公司——全程自控，无中间商加价。",
+      path_i_more: "我们如何运作 →",
+      about_label: "关于我们",
+      about_title: "AMMA——来自中国“花卉之都”的全链路供应服务商",
+      about_p1: "Kunming Amma Flowers Co., Ltd. 专注于中国花卉对俄罗斯及独联体的供应。办公室与物流枢纽位于昆明，直连云南主要产区。",
+      about_p2: "我们提供完整服务：从种植端寻源、质检到单证与运输安排。",
+      about_btn1: "洽谈供应", about_btn2: "价格表",
+      about_1_t: "与种植户直接签约", about_1_d: "减少中间加价，优先获得新鲜切花。",
+      about_2_t: "自有仓库质检", about_2_d: "收货、分拣、正确储存与发运前包装。",
+      about_3_t: "昆明自有物流", about_3_d: "自有车队快速提货，避免第三方仓延误。",
+      about_4_t: "透明结算", about_4_d: "自有贸易公司，合规清关与对俄/独联体结算。",
+      infra_label: "自有基础设施",
+      infra_title: "我们不是中间商——链路由我们掌控",
+      infra_lead: "昆明集货仓、包装车间、车队与财务结构；莫斯科 M9 物流枢纽，便于快速中转与分拨。",
+      infra_1_t: "集货仓库", infra_1_d: "多供应商货物合并发运。细心收货与温控仓储。",
+      infra_2_t: "包装车间", infra_2_d: "按您的标准准备：品牌标签与保鲜包装。",
+      infra_3_t: "自有车队", infra_3_d: "中国境内高效物流，直接从农场与市场提货。",
+      infra_4_t: "贸易公司", infra_4_d: "透明结算与合规交易，服务俄联邦与独联体客户。",
+      svc_label: "服务", svc_title: "我们如何运作",
+      svc_lead: "全链路——从田间寻源到货架。六个步骤，无多余中间环节。",
+      svc_1_t: "寻源采购", svc_1_d: "与云南种植户直接签约",
+      svc_2_t: "集货", svc_2_d: "在自有仓合并为一票发运",
+      svc_3_t: "包装", svc_3_d: "贴标并按门店要求备货",
+      svc_4_t: "配送", svc_4_d: "冷藏车 +2…+5°C 发往俄与独联体",
+      svc_5_t: "单证", svc_5_d: "通过贸易公司结算",
+      svc_6_t: "复杂订单", svc_6_d: "稀有品种、混装与拼单",
+      cat_label: "切花目录", cat_title: "热门品类",
+      cat_sub: "A级价格 · 元 · FOB昆明 · 完整价目表可索取",
+      cat_btn: "索取完整价目表",
+      price_label: "批发价格", price_title: "切花 · 当前价目",
+      news_label: "新闻", news_title: "AMMA 动态",
+      news_1_t: "切花批发价已更新", news_1_d: "菊花、紫罗兰、康乃馨、绣球与配叶最新价格。完整文件可索取。",
+      news_2_t: "昆明包装区扩容", news_2_d: "品牌包装与定制需求处理更快。",
+      news_3_t: "通过 TLT M9 口岸作业", news_3_d: "现代化关务物流终端，具备植物检疫能力。",
+      part_label: "合作伙伴", part_title: "我们的合作方",
+      part_lead: "可靠基础设施是稳定供应的一部分。",
+      part_1_t: "TLT M9", part_1_d: "TLT M9 为关务物流终端，具备植物检疫、实验室及监管驻场。",
+      part_2_t: "云南种植户", part_2_d: "与农场、市场直接签约，稳定获得新鲜切花。",
+      part_3_t: "物流伙伴", part_3_d: "冷链运输与报关，覆盖中国→俄罗斯/独联体线路。",
+      contact_label: "联系",
+      contact_title: "可报价发运或发送完整价目表",
+      contact_lead: "告知数量、品类与送达城市——我们将准备商务报价。",
+      contact_tg: "Telegram 联系经理",
+      contact_wa: "WhatsApp",
+      footer_tag: "昆明全链路供应",
+      footer_moscow: "莫斯科 · M9 物流枢纽",
+      footer_sections: "栏目", footer_clients: "客户", footer_contacts: "联系方式",
+      footer_offer: "条款", footer_privacy: "隐私政策"
+    }
+  };
+
+  function apply(lang) {
+    if (!T[lang]) lang = 'ru';
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+      if (T[lang][key] != null) el.textContent = T[lang][key];
+    });
+    document.querySelectorAll('.lang-btn').forEach(function (b) {
+      b.classList.toggle('is-active', b.getAttribute('data-lang') === lang);
+    });
+    try { localStorage.setItem('amma_lang', lang); } catch (e) {}
+  }
+
+  document.querySelectorAll('.lang-btn[data-lang]').forEach(function (btn) {
+    btn.addEventListener('click', function () { apply(btn.getAttribute('data-lang')); });
+  });
+
+  var saved = 'ru';
+  try { saved = localStorage.getItem('amma_lang') || 'ru'; } catch (e) {}
+  apply(saved);
+})();
+</script>
+
 </body>
 </html>
