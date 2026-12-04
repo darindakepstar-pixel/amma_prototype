@@ -76,7 +76,7 @@
     .leaf.keep { display: block; width: 240px !important; right: -80px !important; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .drift, .drift-slow { animation: none; }
+    .drift, .drift-slow, .floaty, .floor { animation: none !important; }
   }
 
   /* ===== Header: transparent over video → glass on scroll ===== */
@@ -137,6 +137,15 @@
   }
   .header-wrap.scrolled .header-cta { background: var(--ink); color: #fff; }
 
+  .logo-img {
+    height: 36px; width: auto; display: block;
+    filter: brightness(0) invert(1);
+    transition: filter .35s ease;
+  }
+  .header-wrap.scrolled .logo-img { filter: none; }
+  .footer-logo { height: 40px; width: auto; filter: brightness(0) invert(1); margin-bottom: 14px; }
+
+
   /* ===== Hero ===== */
   .hero {
     position: relative; min-height: 100vh; display: flex; align-items: flex-end;
@@ -177,6 +186,48 @@
   @media (prefers-reduced-motion: reduce) {
     .reveal { opacity: 1; transform: none; transition: none; }
   }
+
+  
+  @keyframes amma-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes amma-floor {
+    0%, 100% { transform: scaleX(1); opacity: .3; }
+    50% { transform: scaleX(.78); opacity: .16; }
+  }
+  .floaty { animation: amma-float 7s ease-in-out infinite; }
+  .floor { animation: amma-floor 7s ease-in-out infinite; }
+  .lift { transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .prod:hover .lift { transform: translateY(-12px) scale(1.04); }
+  .catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 56px 28px;
+  }
+  .prod {
+    display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center;
+  }
+  .prod-visual {
+    position: relative; display: block; width: 100%; aspect-ratio: 5 / 6;
+  }
+  .prod-visual .lift, .prod-visual .floaty { width: 100%; height: 100%; }
+  .prod-visual img, .prod-visual .placeholder-svg {
+    width: 100%; height: 100%; object-fit: contain;
+  }
+  .prod-floor {
+    position: absolute; left: 26%; right: 26%; bottom: -14px; height: 18px;
+    border-radius: 999px;
+    background: radial-gradient(ellipse, rgba(31,33,36,.5) 0%, rgba(31,33,36,0) 70%);
+  }
+  .prod-name { font-weight: 700; font-size: 16px; }
+  .prod-note { font-size: 13px; color: var(--soft); }
+  .prod-price-row {
+    display: flex; align-items: center; gap: 12px; border-radius: 999px;
+    padding: 6px 6px 6px 18px;
+  }
+  .prod-price { font-size: 17px; font-weight: 800; white-space: nowrap; }
+  .prod-meta { font-size: 12px; color: var(--soft); margin-top: 2px; }
 
   /* Cards */
   .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
@@ -340,11 +391,14 @@
 <!-- HEADER -->
 <div class="header-wrap" id="site-header">
   <header>
-    <a href="#top" class="logo">АММА</a>
+    <a href="#top" style="display:flex;align-items:center;padding:4px 0">
+      <img src="amma-logo.png" alt="AMMA Flowers Co." class="logo-img">
+    </a>
     <nav aria-label="Разделы">
       <a href="#about">О компании</a>
       <a href="#infra">Инфраструктура</a>
       <a href="#services">Услуги</a>
+      <a href="#catalog">Каталог</a>
       <a href="#price">Прайс</a>
       <a href="#news">Новости</a>
       <a href="#partners">Партнёры</a>
@@ -372,7 +426,7 @@
       <h1 class="reveal reveal-delay-1">Полный цикл поставок цветочной продукции из Куньмина в Россию и СНГ</h1>
       <p class="lead reveal reveal-delay-2">Собственный склад, упаковка, автопарк и торговые дома. Контроль качества на каждом этапе — от фермы до вашего склада.</p>
       <div class="hero-actions reveal reveal-delay-3">
-        <a href="#price" class="btn btn-dark">Смотреть прайс</a>
+        <a href="#catalog" class="btn btn-dark">Смотреть каталог</a>
         <a href="#contact" class="btn btn-ghost">Получить коммерческое предложение</a>
       </div>
     </div>
@@ -496,6 +550,211 @@
       <div class="card reveal reveal-delay-1" style="background:#fff;border:1px solid var(--line)"><h3>Документы и расчёты</h3><p>Организуем удобные и безопасные расчёты через собственные торговые дома. Полное сопровождение сделки.</p></div>
       <div class="card reveal reveal-delay-2" style="background:#fff;border:1px solid var(--line)"><h3>Сложные и сборные заказы</h3><p>Редкие сорта, миксы, нестандартные объёмы — работаем гибко и быстро.</p></div>
     </div>
+  </div>
+</section>
+
+
+<!-- CATALOG — floating products -->
+<section class="section" id="catalog" style="background:#fff">
+  <div class="wrap">
+    <div class="reveal" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:48px">
+      <div>
+        <div class="label" style="margin-bottom:12px">Каталог срезки</div>
+        <h2 style="font-size:clamp(28px,4vw,40px)">Популярные позиции</h2>
+        <p style="font-size:15px;color:var(--muted);margin-top:8px">Цены Grade A · ¥ · FOB Куньмин · полный прайс по запросу</p>
+      </div>
+      <a href="#contact" class="btn btn-green">Запросить полный прайс</a>
+    </div>
+
+    <div class="catalog-grid">
+      <div class="prod reveal">
+        <div class="prod-visual">
+          <div class="lift"><div class="floaty" style="animation-delay:0s">
+            <svg class="placeholder-svg" viewBox="0 0 200 240" aria-label="Хризантема Пинг-понг">
+              <circle cx="100" cy="70" r="38" fill="#F2C9C9"/>
+              <circle cx="72" cy="88" r="28" fill="#EDB8C2"/>
+              <circle cx="128" cy="88" r="28" fill="#EDB8C2"/>
+              <circle cx="100" cy="100" r="26" fill="#E7A9B6"/>
+              <path d="M100 108C100 140 98 170 96 210" stroke="#4F7F55" stroke-width="4" fill="none"/>
+              <ellipse cx="78" cy="150" rx="18" ry="10" fill="#5E8F5C" transform="rotate(-30 78 150)"/>
+              <ellipse cx="122" cy="155" rx="18" ry="10" fill="#4F7F55" transform="rotate(25 122 155)"/>
+            </svg>
+          </div></div>
+          <div class="prod-floor floor" style="animation-delay:0s"></div>
+        </div>
+        <div>
+          <div class="prod-name">Хризантема «Пинг-понг»</div>
+          <div class="prod-note">Розовая · белая · жёлтая · зелёная</div>
+          <div class="prod-meta">10 шт/вяз · 18 вяз/кор · 60–65 см</div>
+        </div>
+        <div class="prod-price-row glass"><span class="prod-price">от 12 ¥</span></div>
+      </div>
+
+      <div class="prod reveal reveal-delay-1">
+        <div class="prod-visual">
+          <div class="lift"><div class="floaty" style="animation-delay:-1.7s">
+            <svg class="placeholder-svg" viewBox="0 0 200 240" aria-label="Гипсофила">
+              <g fill="#F5F0E8">
+                <circle cx="70" cy="50" r="6"/><circle cx="90" cy="42" r="5"/><circle cx="110" cy="48" r="7"/>
+                <circle cx="130" cy="40" r="5"/><circle cx="85" cy="70" r="6"/><circle cx="105" cy="65" r="5"/>
+                <circle cx="125" cy="72" r="6"/><circle cx="75" cy="90" r="5"/><circle cx="95" cy="95" r="6"/>
+                <circle cx="115" cy="88" r="5"/><circle cx="135" cy="95" r="6"/><circle cx="100" cy="110" r="5"/>
+              </g>
+              <path d="M100 115C98 150 96 180 94 215" stroke="#6E8F7C" stroke-width="3" fill="none"/>
+              <path d="M100 130C70 120 55 100 48 80" stroke="#6E8F7C" stroke-width="2" fill="none"/>
+              <path d="M100 140C130 125 145 105 152 85" stroke="#6E8F7C" stroke-width="2" fill="none"/>
+            </svg>
+          </div></div>
+          <div class="prod-floor floor" style="animation-delay:-1.7s"></div>
+        </div>
+        <div>
+          <div class="prod-name">Гипсофила</div>
+          <div class="prod-note">Белая · цветная · радужная</div>
+          <div class="prod-meta">500–1000 г/вяз · 65–75 см</div>
+        </div>
+        <div class="prod-price-row glass"><span class="prod-price">от 14 ¥</span></div>
+      </div>
+
+      <div class="prod reveal reveal-delay-2">
+        <div class="prod-visual">
+          <div class="lift"><div class="floaty" style="animation-delay:-3.4s">
+            <svg class="placeholder-svg" viewBox="0 0 200 240" aria-label="Маттиола">
+              <ellipse cx="100" cy="55" rx="14" ry="22" fill="#E8D5E8"/>
+              <ellipse cx="85" cy="70" rx="12" ry="20" fill="#D4B8D4"/>
+              <ellipse cx="115" cy="70" rx="12" ry="20" fill="#D4B8D4"/>
+              <ellipse cx="100" cy="85" rx="13" ry="18" fill="#C9A8C9"/>
+              <path d="M100 95C100 130 98 165 96 210" stroke="#4F7F55" stroke-width="3.5" fill="none"/>
+              <ellipse cx="80" cy="140" rx="16" ry="8" fill="#5E8F5C" transform="rotate(-20 80 140)"/>
+            </svg>
+          </div></div>
+          <div class="prod-floor floor" style="animation-delay:-3.4s"></div>
+        </div>
+        <div>
+          <div class="prod-name">Маттиола</div>
+          <div class="prod-note">Белая · розовая · сиреневая · шампань</div>
+          <div class="prod-meta">10 шт/вяз · 25 вяз/кор · 55–60 см</div>
+        </div>
+        <div class="prod-price-row glass"><span class="prod-price">от 4 ¥</span></div>
+      </div>
+
+      <div class="prod reveal reveal-delay-3">
+        <div class="prod-visual">
+          <div class="lift"><div class="floaty" style="animation-delay:-5.1s">
+            <svg class="placeholder-svg" viewBox="0 0 200 240" aria-label="Гвоздика">
+              <circle cx="78" cy="55" r="18" fill="#C8324A"/>
+              <circle cx="122" cy="52" r="16" fill="#A82A3F"/>
+              <circle cx="100" cy="72" r="17" fill="#C8324A"/>
+              <circle cx="70" cy="78" r="14" fill="#E85A6B"/>
+              <circle cx="130" cy="75" r="14" fill="#E85A6B"/>
+              <path d="M100 90C98 130 96 170 95 215" stroke="#4F7F55" stroke-width="3.5" fill="none"/>
+              <ellipse cx="78" cy="145" rx="15" ry="8" fill="#5E8F5C" transform="rotate(-25 78 145)"/>
+              <ellipse cx="120" cy="150" rx="15" ry="8" fill="#4F7F55" transform="rotate(20 120 150)"/>
+            </svg>
+          </div></div>
+          <div class="prod-floor floor" style="animation-delay:-5.1s"></div>
+        </div>
+        <div>
+          <div class="prod-name">Гвоздика многоголовая</div>
+          <div class="prod-note">Аполлон · Бельмонт · Генерал · белая</div>
+          <div class="prod-meta">20 шт/вяз · 25 вяз/кор · 60–65 см</div>
+        </div>
+        <div class="prod-price-row glass"><span class="prod-price">от 9 ¥</span></div>
+      </div>
+
+      <div class="prod reveal">
+        <div class="prod-visual">
+          <div class="lift"><div class="floaty" style="animation-delay:-0.8s">
+            <svg class="placeholder-svg" viewBox="0 0 200 240" aria-label="Гортензия">
+              <circle cx="100" cy="55" r="32" fill="#A8C5E2"/>
+              <circle cx="78" cy="70" r="22" fill="#8FB3D9"/>
+              <circle cx="122" cy="70" r="22" fill="#8FB3D9"/>
+              <circle cx="100" cy="82" r="20" fill="#7BA3D0"/>
+              <path d="M100 95C100 135 98 175 96 215" stroke="#4F7F55" stroke-width="4" fill="none"/>
+              <ellipse cx="75" cy="150" rx="18" ry="9" fill="#5E8F5C" transform="rotate(-28 75 150)"/>
+            </svg>
+          </div></div>
+          <div class="prod-floor floor" style="animation-delay:-0.8s"></div>
+        </div>
+        <div>
+          <div class="prod-name">Гортензия</div>
+          <div class="prod-note">Синяя · зелёная · розовая · белая</div>
+          <div class="prod-meta">1 шт/вяз · 20 вяз/кор · 55–60 см</div>
+        </div>
+        <div class="prod-price-row glass"><span class="prod-price">от 10 ¥</span></div>
+      </div>
+
+      <div class="prod reveal reveal-delay-1">
+        <div class="prod-visual">
+          <div class="lift"><div class="floaty" style="animation-delay:-2.5s">
+            <svg class="placeholder-svg" viewBox="0 0 200 240" aria-label="Дельфиниум">
+              <ellipse cx="100" cy="40" rx="10" ry="16" fill="#6B8EC9"/>
+              <ellipse cx="100" cy="58" rx="12" ry="14" fill="#5A7DB8"/>
+              <ellipse cx="100" cy="76" rx="11" ry="13" fill="#6B8EC9"/>
+              <ellipse cx="100" cy="92" rx="10" ry="12" fill="#7A9AD0"/>
+              <path d="M100 100C100 140 98 175 96 215" stroke="#4F7F55" stroke-width="3.5" fill="none"/>
+              <ellipse cx="82" cy="140" rx="14" ry="7" fill="#5E8F5C" transform="rotate(-30 82 140)"/>
+            </svg>
+          </div></div>
+          <div class="prod-floor floor" style="animation-delay:-2.5s"></div>
+        </div>
+        <div>
+          <div class="prod-name">Дельфиниум</div>
+          <div class="prod-note">Белый · голубой · тёмно-синий · фиолетовый</div>
+          <div class="prod-meta">5 шт/вяз · 25 вяз/кор · 65–75 см</div>
+        </div>
+        <div class="prod-price-row glass"><span class="prod-price">от 20 ¥</span></div>
+      </div>
+
+      <div class="prod reveal reveal-delay-2">
+        <div class="prod-visual">
+          <div class="lift"><div class="floaty" style="animation-delay:-4.2s">
+            <svg class="placeholder-svg" viewBox="0 0 200 240" aria-label="Статица">
+              <g fill="#C9A0D4">
+                <circle cx="85" cy="45" r="5"/><circle cx="100" cy="38" r="6"/><circle cx="115" cy="45" r="5"/>
+                <circle cx="78" cy="60" r="5"/><circle cx="95" cy="55" r="6"/><circle cx="112" cy="58" r="5"/>
+                <circle cx="88" cy="72" r="5"/><circle cx="105" cy="70" r="6"/><circle cx="120" cy="75" r="5"/>
+              </g>
+              <path d="M100 80C98 120 96 160 94 210" stroke="#6E8F7C" stroke-width="3" fill="none"/>
+              <path d="M100 100C75 90 60 70 52 55" stroke="#6E8F7C" stroke-width="2" fill="none"/>
+            </svg>
+          </div></div>
+          <div class="prod-floor floor" style="animation-delay:-4.2s"></div>
+        </div>
+        <div>
+          <div class="prod-name">Статица / Лимониум</div>
+          <div class="prod-note">Жёлтая · розовая · фиолетовая · белая</div>
+          <div class="prod-meta">900–1000 г/вяз · 60–65 см</div>
+        </div>
+        <div class="prod-price-row glass"><span class="prod-price">от 19 ¥</span></div>
+      </div>
+
+      <div class="prod reveal reveal-delay-3">
+        <div class="prod-visual">
+          <div class="lift"><div class="floaty" style="animation-delay:-5.8s">
+            <svg class="placeholder-svg" viewBox="0 0 200 240" aria-label="Эвкалипт">
+              <ellipse cx="85" cy="50" rx="22" ry="14" fill="#A8C4B0"/>
+              <ellipse cx="115" cy="65" rx="20" ry="13" fill="#8FB3A0"/>
+              <ellipse cx="80" cy="85" rx="18" ry="12" fill="#A8C4B0"/>
+              <ellipse cx="118" cy="100" rx="19" ry="12" fill="#7A9E88"/>
+              <ellipse cx="90" cy="120" rx="17" ry="11" fill="#8FB3A0"/>
+              <path d="M100 40C98 90 96 150 95 215" stroke="#5E8F5C" stroke-width="3" fill="none"/>
+            </svg>
+          </div></div>
+          <div class="prod-floor floor" style="animation-delay:-5.8s"></div>
+        </div>
+        <div>
+          <div class="prod-name">Эвкалипт</div>
+          <div class="prod-note">Гунни · Павифлора · Цинерия · Эппл лиф</div>
+          <div class="prod-meta">500–1000 г/вяз · 65–75 см</div>
+        </div>
+        <div class="prod-price-row glass"><span class="prod-price">от 9 ¥</span></div>
+      </div>
+    </div>
+
+    <p class="price-note reveal" style="margin-top:40px;text-align:center">
+      Сейчас стоят SVG-заглушки. Когда будут готовы фото — замените SVG на &lt;img src="имя-файла.webp" alt="..."&gt; внутри .floaty.
+      Анимация парения и тень пола сохранятся автоматически.
+    </p>
   </div>
 </section>
 
@@ -648,7 +907,7 @@
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <div class="logo" style="color:#fff;margin-bottom:12px">АММА</div>
+        <img src="amma-logo.png" alt="AMMA Flowers Co." class="footer-logo">
         <p>Kunming Amma Flowers Co., Ltd.<br>Полный цикл поставок из Куньмина</p>
         <p style="margin-top:8px">Москва · логистический хаб М9</p>
       </div>
