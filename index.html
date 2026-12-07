@@ -760,6 +760,37 @@
   .news-card p { font-size: 14px; color: var(--muted); }
 
   /* Partners */
+  
+  .partner-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    padding: 0;
+    overflow: hidden;
+  }
+  .partner-visual {
+    height: 140px;
+    overflow: hidden;
+    border-radius: 16px 16px 0 0;
+    margin: -1px -1px 16px -1px;
+  }
+  .partner-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .partner-card h3 { padding: 0 20px; }
+  .partner-card p { padding: 0 20px 8px; }
+  .partner-link {
+    display: inline-block;
+    padding: 0 20px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green);
+  }
+  .partner { padding-bottom: 8px; }
+
   .partners-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
   .partner {
     border-radius: 20px; padding: 24px; background: #fff; border: 1px solid var(--line);
@@ -1710,7 +1741,24 @@
       <h2 style="font-size:clamp(28px,4vw,40px);margin-bottom:28px" data-i18n="news_title">Что происходит в АММА</h2>
     </div>
     <div class="news-grid">
-      <!-- cards from news.json -->
+      <article class="news-card reveal" data-news="peonies-2026">
+        <img src="news-peonies.jpg" alt="" loading="lazy">
+        <div class="news-date">Сезон 2026</div>
+        <h3>Сезон пионов в Куньмине: бронируем поставки заранее</h3>
+        <p>Травянистые пионы — один из самых ожидаемых сезонов. Юньнань даёт их раньше всех в Китае.</p>
+      </article>
+      <article class="news-card reveal reveal-delay-1" data-news="holidays">
+        <img src="news-holiday.jpg" alt="" loading="lazy">
+        <div class="news-date">Зима–весна</div>
+        <h3>Праздничный сезон: Новый год, 14 февраля и 8 марта</h3>
+        <p>В праздники выигрывает не тот, кто быстрее купил, а тот, кто забронировал раньше.</p>
+      </article>
+      <article class="news-card reveal reveal-delay-2" data-news="weekly">
+        <img src="news-truck.jpg" alt="" loading="lazy">
+        <div class="news-date">График</div>
+        <h3>Регулярные поставки раз в неделю</h3>
+        <p>Стабильный график для опта: планируйте закупку на месяц вперёд без авралов.</p>
+      </article>
     </div>
 
     <div class="tg-banner glass reveal">
@@ -1750,27 +1798,32 @@
         Надёжная инфраструктура на границе и в Москве — важная часть стабильных поставок.
       </p>
     </div>
+    
     <div class="partners-grid">
-      <div class="partner reveal">
+      <a class="partner partner-card reveal" href="https://tltm9.ru/" target="_blank" rel="noopener">
+        <div class="partner-visual"><img src="partner-m9.jpg" alt="ТЛТ М9" loading="lazy"></div>
         <h3 data-i18n="part_1_t">ТЛТ М9</h3>
         <p>
-          ООО «ТЛТ М9» — современный таможенно-логистический терминал. Специализируется на обработке грузов, подлежащих фитосанитарному и ветеринарному контролю.
-          На территории — лабораторная инфраструктура, представители таможни и Россельхознадзора.
+          ООО «ТЛТ М9» — современный таможенно-логистический терминал. Фитосанитарный и ветеринарный контроль, лаборатория, таможня и Россельхознадзор на территории.
         </p>
-      </div>
-      <div class="partner reveal reveal-delay-1">
+        <span class="partner-link">tltm9.ru →</span>
+      </a>
+      <div class="partner partner-card reveal reveal-delay-1">
+        <div class="partner-visual"><img src="partner-farm.jpg" alt="Производители Юньнани" loading="lazy"></div>
         <h3 data-i18n="part_2_t">Производители Юньнани</h3>
         <p>
           Прямые контракты с фермами и рынками региона (включая Доунань). Стабильный доступ к свежей срезке и горшечным культурам без лишних посредников.
         </p>
       </div>
-      <div class="partner reveal reveal-delay-2">
+      <div class="partner partner-card reveal reveal-delay-2">
+        <div class="partner-visual"><img src="partner-logistics.jpg" alt="Логистика" loading="lazy"></div>
         <h3 data-i18n="part_3_t">Логистические партнёры</h3>
         <p>
           Рефрижераторные перевозки и таможенное сопровождение по маршрутам Китай → Россия / СНГ. Температурный контроль на всём пути.
         </p>
       </div>
     </div>
+
   </div>
 </section>
 
@@ -2253,7 +2306,8 @@
   var title = document.getElementById('nm-title');
   var body = document.getElementById('nm-body');
   var grid = document.querySelector('#news .news-grid');
-  var ARTICLES = {};
+  var ARTICLES = {"peonies-2026": {"id": "peonies-2026", "date": "Сезон 2026", "title": "Сезон пионов в Куньмине: бронируем поставки заранее", "lead": "Травянистые пионы — один из самых ожидаемых сезонов. Юньнань даёт их раньше всех в Китае.", "image": "news-peonies.jpg", "body_html": "<p><strong>Травянистые пионы</strong> — один из самых ожидаемых сезонов года, и Юньнань даёт их раньше всех в Китае. Тепличные партии выходят уже в декабре–январе, а основной объём и лучшее качество приходится на март–апрель.</p><p>Благодаря эстафете регионов поставка растянута почти на полгода — с конца декабря до июня. Качество, размер бутона и стойкость зависят от месяца, сорта и обработки после среза.</p><p><strong>Что делаем мы.</strong> АММА фиксирует объёмы у проверенных хозяйств заранее. Цветы срезаются под заказ, проходят пред-охлаждение и контроль качества.</p><p>Каталог сортов и график доступности — по запросу.</p>"}, "holidays": {"id": "holidays", "date": "Зима–весна", "title": "Праздничный сезон: Новый год, 14 февраля и 8 марта", "lead": "В праздники выигрывает не тот, кто быстрее купил, а тот, кто забронировал раньше.", "image": "news-holiday.jpg", "body_html": "<p>Накануне Дня святого Валентина и китайского Нового года опт в Доунане входит в пик, и цены на качественные сорта поднимаются быстро.</p><p>В декабре–январе снижается скорость роста цветов, а спрос растёт — рынок входит в дефицит. Отдельный пик — подготовка к 8 марта.</p><p><strong>Как мы работаем.</strong> Для праздничных заказов закрываем объёмы и цену до ценового скачка. Фиксируем сорт, калибр и дату среза.</p><p>Рекомендуемый срок бронирования — <strong>за 3–4 недели</strong> до отгрузки.</p>"}, "weekly": {"id": "weekly", "date": "График", "title": "Регулярные поставки раз в неделю", "lead": "Стабильный график для опта: планируйте закупку на месяц вперёд без авралов.", "image": "news-truck.jpg", "body_html": "<p>Мы закрепили <strong>еженедельный график отгрузок</strong> — регулярный заказ можно планировать на месяц вперёд.</p><p>Маршрут: срезка под заказ → пред-охлаждение → упаковка → отгрузка по фиксированному графику.</p><p><strong>Что получает клиент.</strong> Стабильная отгрузка раз в неделю, единый прайс с учтённой логистикой, отчёт по партии.</p><p>Напишите — согласуем день отгрузки, ассортимент и объём.</p>"}};
+  // merge from news.json if available
 
   function openNews(id) {
     var a = ARTICLES[id];
@@ -2300,9 +2354,19 @@
   }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeNews(); });
 
+  // static cards already in HTML — bind clicks
+  if (grid) {
+    grid.querySelectorAll('[data-news]').forEach(function (el) {
+      el.addEventListener('click', function () { openNews(el.getAttribute('data-news')); });
+    });
+  }
   fetch('news.json', { cache: 'no-store' })
     .then(function (r) { return r.json(); })
-    .then(render)
+    .then(function (list) {
+      list.forEach(function (item) { ARTICLES[item.id] = item; });
+      // only re-render if grid empty
+      if (grid && !grid.querySelector('[data-news]')) render(list);
+    })
     .catch(function (err) { console.warn('news.json', err); });
 })();
 </script>
