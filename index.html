@@ -494,22 +494,26 @@
   /* Plant carousel with watermark */
   .plant-carousel-section {
     position: relative;
-    padding: 48px 0 56px;
-    overflow: hidden;
+    overflow: visible;
+    padding: 56px 0 28px;
   }
   .plant-watermark {
     position: absolute;
-    left: 50%; top: 42%;
-    transform: translate(-50%, -50%);
-    font-size: clamp(64px, 14vw, 160px);
+    left: 0;
+    right: 0;
+    top: 38%;
+    transform: translateY(-50%);
+    text-align: center;
+    font-size: clamp(28px, 8.2vw, 112px);
     font-weight: 800;
-    letter-spacing: -0.04em;
-    color: rgba(31,33,36,.05);
+    letter-spacing: 0.04em;
+    color: rgba(31, 33, 36, 0.06);
     white-space: nowrap;
     pointer-events: none;
-    user-select: none;
     z-index: 0;
+    user-select: none;
     line-height: 1;
+    overflow: visible;
   }
   .plant-carousel-wrap {
     position: relative; z-index: 1;
