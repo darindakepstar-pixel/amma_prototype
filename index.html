@@ -33,7 +33,7 @@
   a { color: inherit; text-decoration: none; }
   a:hover { color: var(--green); }
   img, video { max-width: 100%; display: block; }
-  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .wrap {  max-width: 1200px; margin: 0 auto; padding: 0 24px; padding-left: clamp(16px, 4vw, 32px); padding-right: clamp(16px, 4vw, 32px); }
   .glass {
     background: rgba(255,255,255,.55);
     -webkit-backdrop-filter: blur(20px) saturate(180%);
@@ -48,9 +48,34 @@
     border: 1px solid rgba(255,255,255,.14);
     color: #fff;
   }
-  .glass-dark h3, .glass-dark .more { color: #fff; }
-  .glass-dark p { color: rgba(255,255,255,.82); }
-  .glass-dark .label { color: #9FC2AA; }
+  .glass-dark,
+  a.glass-dark,
+  a.card.glass-dark {
+    color: #fff !important;
+  }
+  .glass-dark h3,
+  .glass-dark .more,
+  a.glass-dark h3,
+  a.glass-dark .more {
+    color: #ffffff !important;
+  }
+  .glass-dark p,
+  a.glass-dark p,
+  a.card.glass-dark p {
+    color: rgba(255, 255, 255, 0.92) !important;
+  }
+  .glass-dark .label,
+  a.glass-dark .label {
+    color: #B8D9C2 !important;
+  }
+  a.glass-dark:hover,
+  a.glass-dark:hover h3,
+  a.glass-dark:hover .more {
+    color: #fff !important;
+  }
+  a.glass-dark:hover p {
+    color: rgba(255, 255, 255, 0.95) !important;
+  }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     border-radius: 999px; padding: 14px 26px; font-weight: 700; font-size: 15px;
@@ -737,7 +762,22 @@
 
   /* Price */
   .price-table-wrap {
-    overflow-x: auto; border-radius: 20px; border: 1px solid var(--line); background: #fff;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    background: #fff;
+    margin-left: 0;
+    margin-right: 0;
+    -webkit-overflow-scrolling: touch;
+  }
+  .price-table-wrap .price {
+    min-width: 640px;
+  }
+  #potted .price-table-wrap,
+  #price .price-table-wrap {
+    margin-top: 8px;
   }
   table.price { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 720px; }
   table.price th {
@@ -1456,7 +1496,7 @@
           <div class="plant-slide">
             <img src="plant-aglaia.png" alt="Аглайя" loading="lazy">
             <div class="name">Аглайя душистая</div>
-            <div class="note">от 3 014 ₽</div>
+            <div class="note">под заказ</div>
           </div>
           <div class="plant-slide">
             <img src="plant-ficus.png" alt="Фикус" loading="lazy">
@@ -1548,8 +1588,6 @@
         <p>Аглайя, кактусы, каланхоэ, гардения, фиттония, кипарис, лимон — в полном прайсе.</p>
         <a href="#contact" class="more">Написать менеджеру →</a>
       </div>
-    </div>
-
     </div>
 
     <div class="price-table-wrap reveal">
